@@ -1,0 +1,1747 @@
+{
+  "id": "black-benko",
+  "repertoire": "Benko-Benoni",
+  "side": "black",
+  "name": "1. d4 Nf6 Benko / Benoni",
+  "subtitle": "Astra Benko course merged with your Chessbook edits, in game-decision order.",
+  "status": "consolidated",
+  "sections": [
+    {
+      "id": "bk-move-2",
+      "step": "1",
+      "title": "Moves 1–2 (1. d4 Nf6)",
+      "subtitle": "…c5 against almost everything; two named exceptions.",
+      "rules": [
+        {
+          "id": "bk-m1",
+          "trigger": "1. d4",
+          "action": "1…Nf6",
+          "summary": "Flexible start: keeps the Benko/Benoni and the sideline answers open.",
+          "tags": [
+            "d4"
+          ],
+          "examples": [
+            {
+              "id": "bk-m1-nf6",
+              "label": "1. d4 → Nf6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5"
+              ],
+              "decisionPly": 1,
+              "quiz": true,
+              "quizPrompt": "White opens 1. d4."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 1,
+                "prefix": [
+                  "d4"
+                ]
+              },
+              "play": "Nf6",
+              "reason": "1. d4 → 1…Nf6."
+            }
+          ]
+        },
+        {
+          "id": "bk-m2-c5",
+          "trigger": "2. c4 / Nf3 / e3 / Bf4 (anything but Nc3, Bg5)",
+          "action": "2…c5",
+          "summary": "Hit d4 at once. Then watch the d-pawn: d5 → …b5, anything else with d4 standing → …cxd4.",
+          "details": [
+            "Against the London (2. Bf4) the c5 pawn waits: develop …g6, …Bg7, …O-O first."
+          ],
+          "tags": [
+            "benko",
+            "benoni",
+            "c5"
+          ],
+          "examples": [
+            {
+              "id": "bk-m2-c4",
+              "label": "2. c4 c5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5"
+              ],
+              "decisionPly": 3,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. c4 — your move 2?"
+            },
+            {
+              "id": "bk-m2-nf3",
+              "label": "2. Nf3 c5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "c5",
+                "d5",
+                "b5"
+              ],
+              "decisionPly": 3,
+              "avoid": "d5",
+              "note": "Merged choice: …c5 (your Chessbook had …d5, which needs a separate QGD/Colle system).",
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. Nf3 — your move 2?"
+            },
+            {
+              "id": "bk-m2-e3",
+              "label": "2. e3 c5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "e3",
+                "c5",
+                "Nf3",
+                "cxd4"
+              ],
+              "decisionPly": 3,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. e3 — your move 2?"
+            },
+            {
+              "id": "bk-m2-bf4",
+              "label": "2. Bf4 c5 (London)",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bf4",
+                "c5",
+                "e3",
+                "g6"
+              ],
+              "decisionPly": 3,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. Bf4 — your move 2?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 3,
+                "prefix": [
+                  "d4",
+                  "Nf6"
+                ],
+                "notLast": [
+                  "Nc3",
+                  "Bg5",
+                  "d5"
+                ]
+              },
+              "play": "c5",
+              "reason": "2. {last} → 2…c5: challenge d4 immediately."
+            }
+          ]
+        },
+        {
+          "id": "bk-m2-nc3",
+          "trigger": "2. Nc3 (Jobava/Veresov)",
+          "action": "2…d5, then …c5",
+          "summary": "Stop e4 with …d5, then hit d4 with …c5 against 3. Bf4 (Jobava), 3. Nf3 and 3. Bg5 (Veresov). In the Jobava, 4. Nb5? is refuted by …Qa5+.",
+          "details": [
+            "After 4. e3 cxd4 5. exd4 play …a6 (cover b5) before developing."
+          ],
+          "tags": [
+            "jobava",
+            "veresov"
+          ],
+          "examples": [
+            {
+              "id": "bk-m2-nc3-d5",
+              "label": "2. Nc3 d5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nc3",
+                "d5",
+                "Bf4",
+                "c5"
+              ],
+              "decisionPly": 3,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. Nc3 — your move?"
+            },
+            {
+              "id": "bk-jobava-c5",
+              "label": "Jobava 3. Bf4 c5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nc3",
+                "d5",
+                "Bf4",
+                "c5",
+                "e3",
+                "cxd4",
+                "exd4",
+                "a6"
+              ],
+              "decisionPly": 5,
+              "note": "4. Nb5? Qa5+! wins material.",
+              "quiz": true,
+              "quizPrompt": "Jobava: 3. Bf4 — your move?"
+            },
+            {
+              "id": "bk-veresov-c5",
+              "label": "Veresov 3. Bg5 c5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nc3",
+                "d5",
+                "Bg5",
+                "c5"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "2. Nc3 d5 3. Bg5 — your move?"
+            },
+            {
+              "id": "bk-jobava-a6",
+              "label": "Jobava …a6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nc3",
+                "d5",
+                "Bf4",
+                "c5",
+                "e3",
+                "cxd4",
+                "exd4",
+                "a6"
+              ],
+              "decisionPly": 9,
+              "note": "Cover b5 so a knight can’t land there.",
+              "quiz": true,
+              "quizPrompt": "Jobava after 5. exd4 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 3,
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "Nc3"
+                ]
+              },
+              "play": "d5",
+              "reason": "2. Nc3 → 2…d5 stops e4."
+            },
+            {
+              "when": {
+                "plies": 5,
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "Nc3",
+                  "d5"
+                ]
+              },
+              "play": "c5",
+              "reason": "2. Nc3 d5 3. {last} → 3…c5."
+            }
+          ]
+        },
+        {
+          "id": "bk-m2-d5",
+          "trigger": "2. d5",
+          "action": "2…e6",
+          "summary": "Strike at the advanced pawn at once (…c5 here is 0.8 worse); …Bb4+ comes with tempo after 3. c4 exd5 4. cxd5.",
+          "examples": [
+            {
+              "id": "bk-m2-d5-e6",
+              "label": "2. d5 e6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "d5",
+                "e6",
+                "c4",
+                "exd5",
+                "cxd5",
+                "Bb4+"
+              ],
+              "decisionPly": 3,
+              "avoid": "c5",
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. d5 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 3,
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "d5"
+                ]
+              },
+              "play": "e6",
+              "avoid": "c5",
+              "reason": "2. d5 → 2…e6."
+            }
+          ]
+        },
+        {
+          "id": "bk-m2-bg5",
+          "trigger": "2. Bg5 (Trompowsky)",
+          "action": "2…Ne4; 3. Bh4 g5, 3. Bf4 d5 then …c5",
+          "summary": "Attack the bishop. Bh4 → …g5 and …h5 hunts it; Bf4 → occupy d5, then challenge d4 with …c5.",
+          "tags": [
+            "trompowsky"
+          ],
+          "examples": [
+            {
+              "id": "bk-tromp-ne4",
+              "label": "2. Bg5 Ne4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bg5",
+                "Ne4"
+              ],
+              "decisionPly": 3,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. Bg5 — your move?"
+            },
+            {
+              "id": "bk-tromp-g5",
+              "label": "3. Bh4 g5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bg5",
+                "Ne4",
+                "Bh4",
+                "g5",
+                "Bg3",
+                "h5",
+                "f3",
+                "Nxg3",
+                "hxg3",
+                "d5"
+              ],
+              "decisionPly": 5,
+              "note": "Your Chessbook choice: +0.25 and the bishop is hunted down.",
+              "quiz": true,
+              "quizPrompt": "Trompowsky 3. Bh4 — your move?"
+            },
+            {
+              "id": "bk-tromp-bf4",
+              "label": "3. Bf4 d5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bg5",
+                "Ne4",
+                "Bf4",
+                "d5",
+                "e3",
+                "c5"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "Trompowsky 3. Bf4 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 3,
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "Bg5"
+                ]
+              },
+              "play": "Ne4",
+              "reason": "2. Bg5 → 2…Ne4 attacks the bishop."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "Bg5",
+                  "Ne4",
+                  "Bh4"
+                ],
+                "plies": 5
+              },
+              "play": "g5",
+              "reason": "3. Bh4 → 3…g5, then …h5."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4",
+                  "Nf6",
+                  "Bg5",
+                  "Ne4",
+                  "Bf4"
+                ],
+                "plies": 5
+              },
+              "play": "d5",
+              "reason": "3. Bf4 → 3…d5, then …c5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-triggers",
+      "step": "2",
+      "title": "Watch the d-pawn (universal triggers)",
+      "subtitle": "Once …c5 is in, these answers cover every White reply.",
+      "rules": [
+        {
+          "id": "bk-d5-b5",
+          "trigger": "White pushes d5 past your c5 pawn",
+          "action": "…b5 (Benko)",
+          "summary": "Offer the b-pawn at once, whatever the move order (2. c4, 2. Nf3, 2. Bf4).",
+          "tags": [
+            "benko",
+            "d5"
+          ],
+          "examples": [
+            {
+              "id": "bk-d5-b5-c4",
+              "label": "3. d5 b5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "White pushes 3. d5 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "d5",
+                "pieces": [
+                  "pc5",
+                  "Pd5",
+                  "pb7"
+                ]
+              },
+              "play": "b5",
+              "reason": "d5 pushed past c5 → …b5, the Benko gambit."
+            }
+          ]
+        },
+        {
+          "id": "bk-cxd4",
+          "trigger": "d4 still standing after …c5 (Nf3, Nc3, e3, c3, c4…)",
+          "action": "…cxd4",
+          "summary": "Capture on d4 before White can support it. Exception: Bf4 + e3 setups without Nc3 (London, Trompowsky 3. Bf4) — keep the tension and develop first. Without e3 (e.g. 2. Nf3 c5 3. Bf4) take: …cxd4 is −0.5.",
+          "details": [
+            "London: …g6, …Bg7, …O-O, …d6, and only then …cxd4 (e.g. after h3)."
+          ],
+          "tags": [
+            "cxd4"
+          ],
+          "examples": [
+            {
+              "id": "bk-cxd4-nc3",
+              "label": "3. Nc3 cxd4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "Nc3",
+                "cxd4",
+                "Qxd4",
+                "Nc6",
+                "Qd1",
+                "g6"
+              ],
+              "decisionPly": 5,
+              "note": "Then …Nc6 with tempo on the queen.",
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. c4 c5 3. Nc3 — your move?"
+            },
+            {
+              "id": "bk-cxd4-nf3",
+              "label": "3. Nf3 cxd4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "Nf3",
+                "cxd4",
+                "Nxd4",
+                "e5"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. c4 c5 3. Nf3 — your move?"
+            },
+            {
+              "id": "bk-cxd4-e3",
+              "label": "3. e3 cxd4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "e3",
+                "cxd4",
+                "exd4",
+                "g6"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "1. d4 Nf6 2. c4 c5 3. e3 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "pc5",
+                  "Pd4"
+                ],
+                "legal": [
+                  "cxd4"
+                ],
+                "not": {
+                  "pieces": [
+                    "Bf4",
+                    "Pe3"
+                  ],
+                  "absent": [
+                    "Nc3"
+                  ]
+                }
+              },
+              "play": "cxd4",
+              "reason": "d4 still stands → …cxd4."
+            }
+          ]
+        },
+        {
+          "id": "bk-london",
+          "trigger": "London (Bf4 + e3, no Nc3) with d4 still standing",
+          "action": "…g6 → …Bg7 → …O-O → …d6, then …cxd4",
+          "summary": "Develop before resolving the centre; only against an early c3 take on d4 at once.",
+          "tags": [
+            "london"
+          ],
+          "examples": [
+            {
+              "id": "bk-london-g6",
+              "label": "3. e3 g6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bf4",
+                "c5",
+                "e3",
+                "g6",
+                "Nf3",
+                "Bg7",
+                "c3",
+                "O-O",
+                "Nbd2",
+                "d6",
+                "h3",
+                "cxd4"
+              ],
+              "decisionPly": 5,
+              "note": "Against this London setup, develop the bishop to g7 and castle before resolving the central tension.",
+              "quiz": true,
+              "quizPrompt": "London 3. e3 — your move?"
+            },
+            {
+              "id": "bk-london-cxd4",
+              "label": "…cxd4 when ready",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bf4",
+                "c5",
+                "e3",
+                "g6",
+                "Nf3",
+                "Bg7",
+                "c3",
+                "O-O",
+                "Nbd2",
+                "d6",
+                "h3",
+                "cxd4"
+              ],
+              "decisionPly": 13,
+              "quiz": true,
+              "quizPrompt": "London, everything developed after 7. h3 — your move?"
+            },
+            {
+              "id": "bk-london-c3",
+              "label": "3. c3 cxd4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Bf4",
+                "c5",
+                "c3",
+                "cxd4",
+                "cxd4",
+                "Nc6"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "London 3. c3 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "plies": 5,
+                "last": "c3",
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4"
+                ]
+              },
+              "play": "cxd4",
+              "reason": "Early c3 → take on d4 now."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4",
+                  "Pe3",
+                  "pg7"
+                ],
+                "absent": [
+                  "Nc3",
+                  "pd5"
+                ]
+              },
+              "play": "g6",
+              "reason": "London → …g6 first."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4",
+                  "Pe3",
+                  "bf8",
+                  "pg6"
+                ],
+                "absent": [
+                  "Nc3",
+                  "pd5"
+                ]
+              },
+              "play": "Bg7",
+              "reason": "London → …Bg7."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4",
+                  "Pe3",
+                  "ke8",
+                  "bg7"
+                ],
+                "absent": [
+                  "Nc3",
+                  "pd5"
+                ]
+              },
+              "play": "O-O",
+              "reason": "London → castle."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4",
+                  "Pe3",
+                  "pd7",
+                  "kg8"
+                ],
+                "absent": [
+                  "Nc3",
+                  "pd5"
+                ]
+              },
+              "play": "d6",
+              "reason": "London → …d6."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Bf4",
+                  "pc5",
+                  "Pd4",
+                  "Pe3",
+                  "pd6",
+                  "kg8"
+                ],
+                "absent": [
+                  "Nc3"
+                ]
+              },
+              "play": "cxd4",
+              "reason": "London, developed → now …cxd4."
+            }
+          ]
+        },
+        {
+          "id": "bk-dxc5-e6",
+          "trigger": "3. dxc5",
+          "action": "3…e6, then …Bxc5",
+          "summary": "Open the bishop’s path to c5. If White protects with b4, undermine with …a5.",
+          "tags": [
+            "dxc5"
+          ],
+          "examples": [
+            {
+              "id": "bk-dxc5",
+              "label": "3. dxc5 e6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "dxc5",
+                "e6",
+                "b4",
+                "a5",
+                "b5",
+                "Bxc5"
+              ],
+              "decisionPly": 5,
+              "quiz": true,
+              "quizPrompt": "White takes 3. dxc5 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "dxc5",
+                "pieces": [
+                  "Pc5",
+                  "pe7"
+                ]
+              },
+              "play": "e6",
+              "reason": "dxc5 → …e6 and recapture with the bishop."
+            }
+          ]
+        },
+        {
+          "id": "bk-bg7",
+          "trigger": "…g6 played, bishop still on f8",
+          "action": "…Bg7",
+          "summary": "Finish the fianchetto before anything else (then …O-O); it covers every quiet White move the book doesn’t list.",
+          "examples": [
+            {
+              "id": "bk-bg7-exd4",
+              "label": "5. Nf3 Bg7",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "e3",
+                "cxd4",
+                "exd4",
+                "g6",
+                "Nf3",
+                "Bg7"
+              ],
+              "decisionPly": 9,
+              "quiz": true,
+              "quizPrompt": "4. exd4 g6 5. Nf3 — your move?"
+            },
+            {
+              "id": "bk-bg7-b3",
+              "label": "7. e4 Bg7",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "b3",
+                "bxc4",
+                "bxc4",
+                "d6",
+                "Nc3",
+                "g6",
+                "e4",
+                "Bg7"
+              ],
+              "decisionPly": 13,
+              "avoid": "Nbd7",
+              "quiz": true,
+              "quizPrompt": "4. b3 bxc4 … 7. e4 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "pg6",
+                  "bf8"
+                ],
+                "legal": [
+                  "Bg7"
+                ],
+                "not": {
+                  "any": [
+                    {
+                      "pieces": [
+                        "Pe4",
+                        "pd7",
+                        "nf6"
+                      ]
+                    },
+                    {
+                      "pieces": [
+                        "qa5",
+                        "Nc3",
+                        "Ke1",
+                        "Pe4",
+                        "nf6"
+                      ],
+                      "empty": [
+                        "b4",
+                        "d2"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "play": "Bg7",
+              "reason": "…g6 is in → complete with …Bg7."
+            }
+          ]
+        },
+        {
+          "id": "bk-exd4-g6",
+          "trigger": "…cxd4 exd4 (symmetrical)",
+          "action": "…g6, …Bg7, …O-O",
+          "summary": "Fianchetto like every other line; don’t create an isolated pawn with …d5.",
+          "tags": [
+            "exd4"
+          ],
+          "examples": [
+            {
+              "id": "bk-exd4",
+              "label": "4. exd4 g6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "e3",
+                "cxd4",
+                "exd4",
+                "g6",
+                "Nc3",
+                "Bg7",
+                "Nf3",
+                "O-O"
+              ],
+              "decisionPly": 7,
+              "avoid": "d5",
+              "note": "Merged choice: Astra’s …g6 over your old …d5.",
+              "quiz": true,
+              "quizPrompt": "3. e3 cxd4 4. exd4 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "exd4",
+                "pieces": [
+                  "pg7",
+                  "Pd4"
+                ],
+                "absent": [
+                  "pc5"
+                ],
+                "not": {
+                  "pieces": [
+                    "pd5"
+                  ]
+                }
+              },
+              "play": "g6",
+              "reason": "exd4 → …g6, fianchetto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-accepted",
+      "step": "3",
+      "title": "Benko accepted (4. cxb5 a6 5. bxa6)",
+      "subtitle": "Open files for pressure on a2 and b2.",
+      "rules": [
+        {
+          "id": "bk-a6",
+          "trigger": "4. cxb5",
+          "action": "4…a6",
+          "summary": "Offer the a-pawn too: accepting opens the a- and b-files.",
+          "examples": [
+            {
+              "id": "bk-a6-ex",
+              "label": "4. cxb5 a6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6"
+              ],
+              "decisionPly": 7,
+              "quiz": true,
+              "quizPrompt": "White takes 4. cxb5 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "cxb5",
+                "pieces": [
+                  "pa7",
+                  "pc5",
+                  "Pb5"
+                ]
+              },
+              "play": "a6",
+              "reason": "cxb5 → …a6, offer the a-pawn."
+            }
+          ]
+        },
+        {
+          "id": "bk-bxa6",
+          "trigger": "5. bxa6",
+          "action": "5…Bxa6",
+          "summary": "Recapture with the bishop: it eyes f1 the moment the e-pawn moves.",
+          "examples": [
+            {
+              "id": "bk-bxa6-ex",
+              "label": "5. bxa6 Bxa6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6"
+              ],
+              "decisionPly": 9,
+              "quiz": true,
+              "quizPrompt": "5. bxa6 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "bxa6",
+                "pieces": [
+                  "Pa6",
+                  "bc8"
+                ]
+              },
+              "play": "Bxa6",
+              "reason": "bxa6 → …Bxa6."
+            }
+          ]
+        },
+        {
+          "id": "bk-bxf1",
+          "trigger": "White’s e-pawn moves while your bishop is on a6",
+          "action": "…Bxf1",
+          "summary": "Trade on f1 immediately: Kxf1 costs White castling; Nxf1 costs time.",
+          "details": [
+            "After 6. e4 Bxf1 7. Kxf1 Nxe4! the c3/d2 piece can’t take back safely."
+          ],
+          "tags": [
+            "bxf1"
+          ],
+          "examples": [
+            {
+              "id": "bk-bxf1-e4",
+              "label": "7. e4 Bxf1",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6",
+                "Nc3",
+                "d6",
+                "e4",
+                "Bxf1",
+                "Kxf1",
+                "g6"
+              ],
+              "decisionPly": 13,
+              "quiz": true,
+              "quizPrompt": "7. e4 — your move?"
+            },
+            {
+              "id": "bk-bxf1-6e4",
+              "label": "6. e4 Bxf1",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6",
+                "e4",
+                "Bxf1",
+                "Kxf1",
+                "Nxe4"
+              ],
+              "decisionPly": 11,
+              "quiz": true,
+              "quizPrompt": "6. e4 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": [
+                  "e4",
+                  "e3"
+                ],
+                "pieces": [
+                  "ba6",
+                  "Bf1"
+                ]
+              },
+              "play": "Bxf1",
+              "reason": "e-pawn moved → …Bxf1."
+            }
+          ]
+        },
+        {
+          "id": "bk-d6-first",
+          "trigger": "6. Nc3; or …g6 is in, White has e4 and your d-pawn is home",
+          "action": "…d6 before …Bg7",
+          "summary": "Cover e5 first so e5 can’t kick the f6-knight; then …g6, …Bg7, …O-O.",
+          "examples": [
+            {
+              "id": "bk-d6-e4",
+              "label": "6. e4 d6 (declined)",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "Nf3",
+                "b4",
+                "Nbd2",
+                "g6",
+                "e4",
+                "d6"
+              ],
+              "decisionPly": 11,
+              "avoid": "Bg7",
+              "note": "Cover e5 before Bg7, so a pawn advance cannot drive the f6-knight away for free.",
+              "quiz": true,
+              "quizPrompt": "4. Nf3 b4 5. Nbd2 g6 6. e4 — your move?"
+            },
+            {
+              "id": "bk-d6",
+              "label": "6. Nc3 d6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6",
+                "Nc3",
+                "d6"
+              ],
+              "decisionPly": 11,
+              "avoid": "g6",
+              "note": "Merged choice: Astra’s order (your old …g6 first transposes).",
+              "quiz": true,
+              "quizPrompt": "6. Nc3 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "plies": 11,
+                "last": "Nc3",
+                "pieces": [
+                  "ba6",
+                  "pd7"
+                ]
+              },
+              "play": "d6",
+              "reason": "Cover e5 before …Bg7."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "pieces": [
+                  "Pe4",
+                  "pd7",
+                  "nf6",
+                  "bf8",
+                  "pg6"
+                ],
+                "legal": [
+                  "d6"
+                ],
+                "not": {
+                  "pieces": [
+                    "qa5",
+                    "Nc3",
+                    "Ke1"
+                  ]
+                }
+              },
+              "play": "d6",
+              "reason": "e4 is in → …d6 before …Bg7 so e5 can’t kick the knight."
+            }
+          ]
+        },
+        {
+          "id": "bk-plan",
+          "trigger": "Development finished (…g6, …Bg7, …O-O)",
+          "action": "…Nbd7, …Qa5/…Qb6, …Rfb8",
+          "summary": "Pressure a2/b2: queen to a5 or b6, the f-rook to b8; the a8-rook stays on the a-file.",
+          "examples": [
+            {
+              "id": "bk-plan-kg2",
+              "label": "Kxf1 plan",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6",
+                "Nc3",
+                "d6",
+                "e4",
+                "Bxf1",
+                "Kxf1",
+                "g6",
+                "g3",
+                "Bg7",
+                "Kg2",
+                "O-O",
+                "Nf3",
+                "Nbd7",
+                "Re1",
+                "Qb6",
+                "a4",
+                "Rfb8"
+              ],
+              "decisionPly": 25,
+              "quiz": true,
+              "quizPrompt": "Kxf1 line, move 13 — your move?"
+            },
+            {
+              "id": "bk-plan-g3",
+              "label": "7. Nf3 g3 plan",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "bxa6",
+                "Bxa6",
+                "Nc3",
+                "d6",
+                "Nf3",
+                "g6",
+                "g3",
+                "Bg7",
+                "Bg2",
+                "O-O",
+                "O-O",
+                "Nbd7",
+                "Qc2",
+                "Qa5",
+                "Re1",
+                "Rfb8"
+              ],
+              "decisionPly": 23,
+              "quiz": true,
+              "quizPrompt": "7. Nf3/g3 line, move 12 — your move?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-declined",
+      "step": "4",
+      "title": "Benko declined",
+      "subtitle": "…b4 against every decline except 4. b3.",
+      "rules": [
+        {
+          "id": "bk-dec-b4",
+          "trigger": "4. Nc3 / Nf3 / Qc2 / e3",
+          "action": "4…b4",
+          "summary": "Gain space and take c3/d2 away from White’s knights; then …d6, …g6, …Bg7, …O-O, …a5.",
+          "details": [
+            "Against 4. e3 this is your Chessbook choice (fewer lines than Astra’s 4…bxc4)."
+          ],
+          "examples": [
+            {
+              "id": "bk-dec-nc3",
+              "label": "4. Nc3 b4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "Nc3",
+                "b4",
+                "Nb1",
+                "d6"
+              ],
+              "decisionPly": 7,
+              "quiz": true,
+              "quizPrompt": "4. Nc3 — your move?"
+            },
+            {
+              "id": "bk-dec-e3",
+              "label": "4. e3 b4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "e3",
+                "b4",
+                "b3",
+                "g6"
+              ],
+              "decisionPly": 7,
+              "avoid": "bxc4",
+              "quiz": true,
+              "quizPrompt": "4. e3 — your move?"
+            },
+            {
+              "id": "bk-dec-nf3",
+              "label": "4. Nf3 b4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "Nf3",
+                "b4",
+                "Nbd2",
+                "g6"
+              ],
+              "decisionPly": 7,
+              "quiz": true,
+              "quizPrompt": "4. Nf3 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "plies": 7,
+                "pieces": [
+                  "pb5",
+                  "pc5",
+                  "Pd5",
+                  "Pc4"
+                ],
+                "notLast": [
+                  "b3"
+                ]
+              },
+              "play": "b4",
+              "reason": "Benko declined → …b4."
+            }
+          ]
+        },
+        {
+          "id": "bk-pin-nxe4",
+          "trigger": "…Qa5 pins Nc3 to the king on e1 and White plays e4",
+          "action": "…Nxe4",
+          "summary": "The c3-knight can’t recapture: moving it exposes the king to the queen on a5. Once Bd2 (or anything on b4/d2) blocks the diagonal, the pin is gone — just castle.",
+          "tags": [
+            "tactic",
+            "pin"
+          ],
+          "examples": [
+            {
+              "id": "bk-pin-nxe4-ex",
+              "label": "8. e4 Nxe4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "Nc3",
+                "axb5",
+                "Nxb5",
+                "Qa5+",
+                "Nc3",
+                "g6",
+                "e4",
+                "Nxe4"
+              ],
+              "decisionPly": 15,
+              "avoid": "Bg7",
+              "quiz": true,
+              "quizPrompt": "8. e4 with your queen on a5 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "e4",
+                "pieces": [
+                  "qa5",
+                  "Nc3",
+                  "Ke1",
+                  "nf6",
+                  "Pe4"
+                ],
+                "empty": [
+                  "b4",
+                  "d2"
+                ],
+                "legal": [
+                  "Nxe4"
+                ]
+              },
+              "play": "Nxe4",
+              "reason": "Nc3 is pinned by …Qa5 → …Nxe4 wins a pawn."
+            }
+          ]
+        },
+        {
+          "id": "bk-dec-b3",
+          "trigger": "4. b3",
+          "action": "4…bxc4",
+          "summary": "Take on c4 to draw the b-pawn off the a1–h8 diagonal, then …d6, …g6, …Bg7 (…b4 is 0.3 worse here).",
+          "details": [
+            "Rb1 removes the rook from the diagonal; if White plays e4 first, …Nxe4 Nxe4 …Bxa1."
+          ],
+          "examples": [
+            {
+              "id": "bk-dec-b3-ex",
+              "label": "4. b3 bxc4",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "b3",
+                "bxc4",
+                "bxc4",
+                "d6"
+              ],
+              "decisionPly": 7,
+              "avoid": "b4",
+              "quiz": true,
+              "quizPrompt": "4. b3 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "last": "b3",
+                "pieces": [
+                  "pb5",
+                  "Pc4"
+                ]
+              },
+              "play": "bxc4",
+              "avoid": "b4",
+              "reason": "4. b3 → …bxc4."
+            }
+          ]
+        },
+        {
+          "id": "bk-dec-move5",
+          "trigger": "4. cxb5 a6 and White declines (5. Nc3 / e3 / f3 / b6)",
+          "action": "…axb5 / …d6 vs b6",
+          "summary": "Recover the pawn with …axb5 and look for …b4 or …Qa5+ with tempo; against 5. b6 cover e5 with …d6 and collect b6 with the queen.",
+          "examples": [
+            {
+              "id": "bk-dec5-nc3",
+              "label": "5. Nc3 axb5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "Nc3",
+                "axb5",
+                "e4",
+                "b4"
+              ],
+              "decisionPly": 9,
+              "quiz": true,
+              "quizPrompt": "5. Nc3 — your move?"
+            },
+            {
+              "id": "bk-dec5-e3",
+              "label": "5. e3 axb5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "e3",
+                "axb5",
+                "Bxb5",
+                "Qa5+"
+              ],
+              "decisionPly": 9,
+              "quiz": true,
+              "quizPrompt": "5. e3 — your move?"
+            },
+            {
+              "id": "bk-dec5-b6",
+              "label": "5. b6 d6",
+              "moves": [
+                "d4",
+                "Nf6",
+                "c4",
+                "c5",
+                "d5",
+                "b5",
+                "cxb5",
+                "a6",
+                "b6",
+                "d6",
+                "Nc3",
+                "Qxb6"
+              ],
+              "decisionPly": 9,
+              "quiz": true,
+              "quizPrompt": "5. b6 — your move?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "plies": 9,
+                "pieces": [
+                  "Pb5",
+                  "pa6"
+                ],
+                "notLast": [
+                  "b6",
+                  "bxa6"
+                ]
+              },
+              "play": "axb5",
+              "reason": "White declined on move 5 → …axb5."
+            },
+            {
+              "when": {
+                "prefix": [
+                  "d4"
+                ],
+                "plies": 9,
+                "last": "b6"
+              },
+              "play": "d6",
+              "reason": "5. b6 → …d6, then …Qxb6."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "syncChecklist": [
+    {
+      "id": "bk-sync-2d5",
+      "title": "Add 2. d5 e6",
+      "moves": [
+        "d4",
+        "Nf6",
+        "d5",
+        "e6"
+      ],
+      "decisionPly": 3,
+      "toMove": "e6",
+      "note": "Rule bk-m2-d5; …c5 costs 0.8 here.",
+      "optional": true
+    },
+    {
+      "id": "bk-sync-nf3-c5",
+      "title": "2. Nf3: …d5 → …c5",
+      "moves": [
+        "d4",
+        "Nf6",
+        "Nf3",
+        "c5"
+      ],
+      "decisionPly": 3,
+      "fromMove": "d5",
+      "toMove": "c5",
+      "note": "One rule for every second move; rules then answer 3. e3/c3/Nc3/Bf4/d5/dxc5."
+    },
+    {
+      "id": "bk-sync-exd4",
+      "title": "3. e3 cxd4 4. exd4: …d5 → …g6",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "e3",
+        "cxd4",
+        "exd4",
+        "g6"
+      ],
+      "decisionPly": 7,
+      "fromMove": "d5",
+      "toMove": "g6",
+      "note": "Fianchetto as everywhere else."
+    },
+    {
+      "id": "bk-sync-nc3-d6",
+      "title": "6. Nc3: …g6 → …d6 (Astra order)",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "b5",
+        "cxb5",
+        "a6",
+        "bxa6",
+        "Bxa6",
+        "Nc3",
+        "d6"
+      ],
+      "decisionPly": 11,
+      "fromMove": "g6",
+      "toMove": "d6",
+      "note": "Cover e5 before …Bg7; your 9. Nf3 line transposes."
+    },
+    {
+      "id": "bk-sync-dxc5",
+      "title": "Add 3. dxc5 e6",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "dxc5",
+        "e6"
+      ],
+      "decisionPly": 5,
+      "toMove": "e6",
+      "note": "~2.4% of 1. d4 Nf6 games."
+    },
+    {
+      "id": "bk-sync-4nc3",
+      "title": "Add 4. Nc3 b4",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "b5",
+        "Nc3",
+        "b4"
+      ],
+      "decisionPly": 7,
+      "toMove": "b4",
+      "note": "~1.9% of games."
+    },
+    {
+      "id": "bk-sync-5nc3",
+      "title": "Add 5. Nc3 axb5",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "b5",
+        "cxb5",
+        "a6",
+        "Nc3",
+        "axb5"
+      ],
+      "decisionPly": 9,
+      "toMove": "axb5",
+      "note": "24% of White’s 5th moves."
+    },
+    {
+      "id": "bk-sync-5e3",
+      "title": "Add 5. e3 axb5",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "b5",
+        "cxb5",
+        "a6",
+        "e3",
+        "axb5"
+      ],
+      "decisionPly": 9,
+      "toMove": "axb5",
+      "note": "13% of White’s 5th moves."
+    }
+  ]
+}

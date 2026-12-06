@@ -1,0 +1,9 @@
+#!/bin/sh
+# Resolve symlinks so the CLI works when linked into PATH.
+SELF="$0"
+while [ -h "$SELF" ]; do
+  LINK=$(readlink "$SELF")
+  case "$LINK" in /*) SELF="$LINK" ;; *) SELF="$(dirname "$SELF")/$LINK" ;; esac
+done
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+exec node --no-warnings "$ROOT/src/cli/main.ts" "$@"

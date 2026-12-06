@@ -1,0 +1,1595 @@
+{
+  "repertoire": "Catalan",
+  "side": "white",
+  "name": "1. d4 Catalan-ish",
+  "subtitle": "Structured in the exact order decisions happen in a game.",
+  "status": "consolidated",
+  "sections": [
+    {
+      "id": "move-2",
+      "step": "1",
+      "title": "Move 2 (after 1. d4)",
+      "subtitle": "Your first fork — four clean buckets covering every Black reply to 1. d4.",
+      "rules": [
+        {
+          "id": "m2-d5",
+          "trigger": "1…d5",
+          "action": "2. c4",
+          "summary": "Enter Queen’s Gambit / Catalan territory right away.",
+          "details": [
+            "Check §3 for special replies (QGA, Marshall, Albin) and §2 for early triggers."
+          ],
+          "tags": [
+            "qg",
+            "catalan",
+            "slav",
+            "qgd",
+            "d5",
+            "c4"
+          ],
+          "examples": [
+            {
+              "id": "m2-d5-catalan",
+              "label": "1…d5 → 2. c4",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "Be7",
+                "Bg2",
+                "O-O",
+                "O-O"
+              ],
+              "decisionPly": 2,
+              "note": "Immediate 2. c4 against 1…d5 to steer into Queen’s Gambit / Catalan structures.",
+              "quiz": true,
+              "quizPrompt": "Black opens 1…d5. What is your Move 2 rule?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 2,
+                "prefix": [
+                  "d4"
+                ],
+                "last": "d5"
+              },
+              "play": "c4",
+              "reason": "1…d5 → enter Queen’s Gambit / Catalan with 2. c4."
+            }
+          ]
+        },
+        {
+          "id": "m2-englund",
+          "trigger": "1…e5 (Englund)",
+          "action": "2. dxe5",
+          "summary": "Accept the gambit, then play 3. Nf3 Qe7 → 4. Bg5.",
+          "details": [
+            "Against 4…f6: 5. exf6! gxf6 6. Bf4.",
+            "Against 4…Qb4+: 5. Bd2 (same …Bb4+ block rule)."
+          ],
+          "tags": [
+            "englund",
+            "gambit",
+            "e5",
+            "dxe5",
+            "bg5",
+            "bf4",
+            "bd2"
+          ],
+          "examples": [
+            {
+              "id": "m2-englund-accept",
+              "label": "2. dxe5",
+              "moves": [
+                "d4",
+                "e5",
+                "dxe5",
+                "Nc6",
+                "Nf3",
+                "Qe7",
+                "Bg5",
+                "f6",
+                "exf6",
+                "gxf6",
+                "Bf4"
+              ],
+              "decisionPly": 2,
+              "note": "Take on e5, develop Nf3, and meet 3…Qe7 with 4. Bg5."
+            },
+            {
+              "id": "m2-englund-bg5",
+              "label": "3…Qe7 → 4. Bg5",
+              "moves": [
+                "d4",
+                "e5",
+                "dxe5",
+                "Nc6",
+                "Nf3",
+                "Qe7",
+                "Bg5",
+                "f6",
+                "exf6",
+                "gxf6",
+                "Bf4"
+              ],
+              "decisionPly": 6,
+              "note": "After 3…Qe7, play 4. Bg5! If 4…f6, answer 5. exf6! gxf6 6. Bf4.",
+              "quiz": true,
+              "quizPrompt": "Englund Gambit after 3…Qe7. What is your move?"
+            },
+            {
+              "id": "m2-englund-qb4",
+              "label": "4…Qb4+ → 5. Bd2",
+              "moves": [
+                "d4",
+                "e5",
+                "dxe5",
+                "Nc6",
+                "Nf3",
+                "Qe7",
+                "Bg5",
+                "Qb4+",
+                "Bd2",
+                "Qxb2",
+                "Nc3"
+              ],
+              "decisionPly": 8,
+              "note": "Block the b4 check calmly with 5. Bd2."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 2,
+                "prefix": [
+                  "d4"
+                ],
+                "last": "e5"
+              },
+              "play": "dxe5",
+              "reason": "1…e5 (Englund) → accept with 2. dxe5."
+            }
+          ]
+        },
+        {
+          "id": "m2-benoni",
+          "trigger": "1…c5 (Benoni)",
+          "action": "2. d5",
+          "summary": "Claim space immediately with 2. d5, then follow up with c4.",
+          "details": [
+            "In the Modern Benoni (…e6 3. c4 exd5 4. cxd5 d6), develop 5. Nf3 (not 5. Nc3)."
+          ],
+          "tags": [
+            "benoni",
+            "c5",
+            "d5",
+            "c4",
+            "nf3"
+          ],
+          "examples": [
+            {
+              "id": "m2-benoni-d5",
+              "label": "1…c5 → 2. d5",
+              "moves": [
+                "d4",
+                "c5",
+                "d5",
+                "e6",
+                "c4",
+                "exd5",
+                "cxd5",
+                "d6",
+                "Nf3"
+              ],
+              "decisionPly": 2,
+              "note": "Push 2. d5 whenever d5 is empty against an early …c5, then follow with c4.",
+              "quiz": true,
+              "quizPrompt": "Black plays 1…c5 (Benoni). What is your Move 2 rule?"
+            },
+            {
+              "id": "m2-benoni-nf3",
+              "label": "Modern Benoni → 5. Nf3",
+              "moves": [
+                "d4",
+                "c5",
+                "d5",
+                "e6",
+                "c4",
+                "exd5",
+                "cxd5",
+                "d6",
+                "Nf3",
+                "Nf6",
+                "Nc3"
+              ],
+              "decisionPly": 8,
+              "avoid": "Nc3",
+              "note": "Develop 5. Nf3 first instead of 5. Nc3 to stay unified with your Nf3-first move orders.",
+              "quiz": true,
+              "quizPrompt": "Modern Benoni after 4…d6. Which knight develops on move 5?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 2,
+                "prefix": [
+                  "d4"
+                ],
+                "last": "c5"
+              },
+              "play": "d5",
+              "reason": "1…c5 (Benoni) → push 2. d5, then c4."
+            }
+          ]
+        },
+        {
+          "id": "m2-other",
+          "trigger": "Everything else (Nf6, e6, g6, d6, c6, b6, f5, Nc6)",
+          "action": "2. Nf3",
+          "summary": "Develop 2. Nf3 flexibly. Next move: push d5 vs early …c5, otherwise play c4.",
+          "details": [
+            "Covers 1…Nc6 as well (2. Nf3, not 2. c4), keeping every non-d5/e5/c5 move under one default."
+          ],
+          "tags": [
+            "nf6",
+            "e6",
+            "g6",
+            "d6",
+            "c6",
+            "b6",
+            "f5",
+            "nc6",
+            "nf3",
+            "kid",
+            "qid",
+            "dutch"
+          ],
+          "examples": [
+            {
+              "id": "m2-other-nf6",
+              "label": "1…Nf6 → 2. Nf3",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "g6",
+                "c4",
+                "Bg7",
+                "g3",
+                "d6",
+                "Bg2",
+                "O-O",
+                "O-O"
+              ],
+              "decisionPly": 2,
+              "note": "Default 2. Nf3 against 1…Nf6, then c4 → g3 → Bg2 → O-O."
+            },
+            {
+              "id": "m2-other-nc6",
+              "label": "1…Nc6 → 2. Nf3",
+              "moves": [
+                "d4",
+                "Nc6",
+                "Nf3",
+                "d5",
+                "c4",
+                "Bg4",
+                "cxd5",
+                "Qxd5",
+                "Nc3"
+              ],
+              "decisionPly": 2,
+              "avoid": "c4",
+              "note": "Even against 1…Nc6, keep the universal 2. Nf3 rule instead of 2. c4.",
+              "quiz": true,
+              "quizPrompt": "Black plays 1…Nc6. What is your unified Move 2?"
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": 2,
+                "prefix": [
+                  "d4"
+                ],
+                "notLast": [
+                  "d5",
+                  "e5",
+                  "c5"
+                ]
+              },
+              "play": "Nf3",
+              "reason": "1…{last} falls in \"everything else\" → default 2. Nf3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triggers",
+      "step": "2",
+      "title": "Universal Tactical & Structural Triggers",
+      "subtitle": "Whenever one of these pops up before you finish castling, it overrides the default fianchetto setup.",
+      "rules": [
+        {
+          "id": "trig-early-c5",
+          "trigger": "Early …c5 with d5 empty (before Bg2)",
+          "action": "Push d5 (if …e6 guards d5 without c4, play c4 first)",
+          "summary": "Grab d5 right away — unless Black already has …e6 guarding d5 and you haven’t played c4 yet, in which case support d5 with c4 first so you can recapture cxd5.",
+          "details": [
+            "Without …e6 (1. d4 c5 or 1. d4 Nf6 2. Nf3 c5): push d5 immediately (…Nxd5?? hangs to Qxd5).",
+            "With …e6 and no c4 yet (1. d4 e6 2. Nf3 c5): play 3. c4 first (+0.21) so 3…exd5 isn’t forcing Qxd5 into tempo; follow with 4. d5 vs 3…Nf6, 4. cxd5 vs 3…d5, or 4. Nxd4 Nc6 5. g3 Nf6 6. Bg2.",
+            "Once you have castled in the Fianchetto KID (6…c5 with Bg2 out): keep 7. Nc3 instead so Bg2 stays open."
+          ],
+          "tags": [
+            "c5",
+            "d5",
+            "c4",
+            "benoni",
+            "early",
+            "space"
+          ],
+          "examples": [
+            {
+              "id": "trig-early-c5-nf6",
+              "label": "1…Nf6 2. Nf3 c5 → 3. d5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "c5",
+                "d5",
+                "e6",
+                "c4",
+                "exd5",
+                "cxd5",
+                "d6"
+              ],
+              "decisionPly": 4,
+              "note": "No …e6 pawn guarding d5 (…Nxd5?? loses to Qxd5), so push 3. d5 immediately then c4.",
+              "quiz": true,
+              "quizPrompt": "Black plays 1. d4 Nf6 2. Nf3 c5 (no …e6 pawn yet). What overrides your setup move?"
+            },
+            {
+              "id": "trig-early-c5-benoni",
+              "label": "1…Nf6 2. Nf3 e6 3. c4 c5 → 4. d5",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "e6",
+                "c4",
+                "c5",
+                "d5",
+                "exd5",
+                "cxd5",
+                "d6"
+              ],
+              "decisionPly": 6,
+              "note": "…e6 guards d5, and c4 is already on the board to recapture cxd5 — push 4. d5!"
+            },
+            {
+              "id": "trig-early-c5-e6",
+              "label": "1…e6 2. Nf3 c5 → 3. c4 first",
+              "moves": [
+                "d4",
+                "e6",
+                "Nf3",
+                "c5",
+                "c4",
+                "cxd4",
+                "Nxd4",
+                "Nc6",
+                "g3",
+                "Nf6",
+                "Bg2"
+              ],
+              "decisionPly": 4,
+              "note": "…e6 guards d5 and c4 isn’t played yet, so support d5 with 3. c4 first (avoids 3. d5 exd5 4. Qxd5)."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": [
+                  2,
+                  8
+                ],
+                "pieces": [
+                  "Pd4",
+                  "pc5",
+                  "pe6"
+                ],
+                "empty": [
+                  "d5"
+                ],
+                "absent": [
+                  "Bg2",
+                  "Kg1",
+                  "Pc4"
+                ]
+              },
+              "play": "c4",
+              "reason": "…e6 guards d5 and c4 isn’t played yet → support d5 with c4 first so you can recapture cxd5."
+            },
+            {
+              "when": {
+                "plies": [
+                  2,
+                  8
+                ],
+                "pieces": [
+                  "Pd4",
+                  "pc5"
+                ],
+                "empty": [
+                  "d5"
+                ],
+                "absent": [
+                  "Bg2",
+                  "Kg1"
+                ]
+              },
+              "play": "d5",
+              "reason": "Early …c5 with d5 empty (before Bg2) → push d5, then c4."
+            }
+          ]
+        },
+        {
+          "id": "trig-pawn-box",
+          "trigger": "2×2 pawn box (c4, d4 vs c5, d5)",
+          "action": "Always take cxd5",
+          "summary": "Resolve the four-pawn center tension immediately with cxd5.",
+          "details": [
+            "Prevents Black from dictating the central capture and gives you clean piece play."
+          ],
+          "tags": [
+            "tarrasch",
+            "pawn box",
+            "cxd5",
+            "c5",
+            "d5",
+            "tension"
+          ],
+          "examples": [
+            {
+              "id": "trig-pawn-box-tarrasch",
+              "label": "Tarrasch …c5 → cxd5",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "c5",
+                "cxd5",
+                "exd5",
+                "g3",
+                "Nc6",
+                "Bg2"
+              ],
+              "decisionPly": 6,
+              "note": "As soon as the 2×2 box (c4/d4 vs c5/d5) forms, take cxd5 right away.",
+              "quiz": true,
+              "quizPrompt": "The 2×2 central pawn box (c4, d4 vs c5, d5) appears. What is your rule?"
+            },
+            {
+              "id": "trig-pawn-box-2c5",
+              "label": "2…c5 → 3. cxd5",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "c5",
+                "cxd5",
+                "Nf6",
+                "Nf3",
+                "cxd4",
+                "Nxd4"
+              ],
+              "decisionPly": 4,
+              "note": "Even on move 2 (Symmetrical Defense), resolve the 2×2 box immediately with 3. cxd5."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "pieces": [
+                  "Pc4",
+                  "Pd4",
+                  "pc5",
+                  "pd5"
+                ]
+              },
+              "play": "cxd5",
+              "reason": "2×2 pawn box (c4, d4 vs c5, d5) → resolve immediately with cxd5."
+            }
+          ]
+        },
+        {
+          "id": "trig-bg4",
+          "trigger": "c8 bishop vacates to g4 (with Nf3 out)",
+          "action": "Kick with Ne5 first → then Qb3",
+          "summary": "When the c8 bishop leaves b7 undefended by going to g4 and Nf3 is already out, kick it with Ne5 first (then Qb3 after …Bh5).",
+          "details": [
+            "Objectively stronger than immediate Qb3 in both Slav …Bg4 lines (3…Bg4 and 4. g3 Bg4)."
+          ],
+          "tags": [
+            "slav",
+            "bg4",
+            "ne5",
+            "qb3",
+            "b7",
+            "bishop",
+            "kick"
+          ],
+          "examples": [
+            {
+              "id": "trig-bg4-slav3",
+              "label": "Slav 3…Bg4 → 4. Ne5",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "c6",
+                "Nf3",
+                "Bg4",
+                "Ne5",
+                "Bh5",
+                "Qb3",
+                "Qb6",
+                "cxd5"
+              ],
+              "decisionPly": 6,
+              "note": "Kick the g4 bishop with 4. Ne5 first, then hit b7 with 5. Qb3 after 4…Bh5.",
+              "quiz": true,
+              "quizPrompt": "Slav 3…Bg4 leaves b7 undefended, with Nf3 already out. What comes first?"
+            },
+            {
+              "id": "trig-bg4-slav4",
+              "label": "Slav 4. g3 Bg4 → 5. Ne5",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "c6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "Bg4",
+                "Ne5",
+                "Bf5",
+                "cxd5"
+              ],
+              "decisionPly": 8,
+              "avoid": "Qb3",
+              "note": "Same kick-first rule makes …Bg4 → Ne5 2-for-2 across your Slav lines."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": [
+                  4,
+                  10
+                ],
+                "pieces": [
+                  "pb7",
+                  "Pc4",
+                  "Pd4",
+                  "Qd1",
+                  "bg4",
+                  "Nf3"
+                ],
+                "empty": [
+                  "c8"
+                ],
+                "absent": [
+                  "Kg1",
+                  "Ne5"
+                ]
+              },
+              "play": "Ne5",
+              "reason": "Black’s c8 bishop is on g4 with Nf3 out → kick with Ne5 first, then Qb3."
+            }
+          ]
+        },
+        {
+          "id": "trig-bf5",
+          "trigger": "c8 bishop vacates to f5 (or before Nf3)",
+          "action": "Qb3 immediately",
+          "summary": "If Black’s light-squared bishop leaves b7 undefended on f5 (not kickable by Ne5), target b7 right away with Qb3.",
+          "details": [
+            "Forces an awkward concession on b7 or a passive …Qb6/…Qc8 defense."
+          ],
+          "tags": [
+            "slav",
+            "bf5",
+            "qb3",
+            "b7",
+            "bishop"
+          ],
+          "examples": [
+            {
+              "id": "trig-bf5-slav3",
+              "label": "Slav 3…Bf5 → 4. Qb3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "c6",
+                "Nf3",
+                "Bf5",
+                "Qb3",
+                "Qb6",
+                "cxd5"
+              ],
+              "decisionPly": 6,
+              "note": "Bishop on f5 is not kickable by Ne5, so hit b7 immediately with 4. Qb3.",
+              "quiz": true,
+              "quizPrompt": "Slav 3…Bf5 leaves b7 undefended (not kickable by Ne5). What is your move?"
+            },
+            {
+              "id": "trig-bf5-slav4",
+              "label": "Slav 4. g3 Bf5 → 5. Qb3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "c6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "Bf5",
+                "Qb3",
+                "Qb6",
+                "c5"
+              ],
+              "decisionPly": 8,
+              "note": "Same immediate 5. Qb3 trigger against 4…Bf5."
+            },
+            {
+              "id": "trig-bf5-early",
+              "label": "2…Bf5 → 3. Qb3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "Bf5",
+                "Qb3",
+                "b6",
+                "cxd5"
+              ],
+              "decisionPly": 4,
+              "note": "Before Nf3 is out, early …Bf5 is still met immediately by 3. Qb3."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "plies": [
+                  4,
+                  10
+                ],
+                "pieces": [
+                  "pb7",
+                  "Pc4",
+                  "Pd4",
+                  "Qd1"
+                ],
+                "empty": [
+                  "c8"
+                ],
+                "absent": [
+                  "Kg1",
+                  "Ne5"
+                ],
+                "any": [
+                  {
+                    "pieces": [
+                      "bf5"
+                    ]
+                  },
+                  {
+                    "pieces": [
+                      "bg4"
+                    ],
+                    "absent": [
+                      "Nf3"
+                    ]
+                  }
+                ]
+              },
+              "play": "Qb3",
+              "reason": "Black’s c8 bishop vacated leaving b7 undefended → hit b7 immediately with Qb3."
+            }
+          ]
+        },
+        {
+          "id": "trig-bb4",
+          "trigger": "Check on b4 (…Bb4+)",
+          "action": "Bd2, then recapture Nbxd2",
+          "summary": "Always interpose with Bd2 and recapture with the b1-knight (Nbxd2).",
+          "details": [
+            "Keeps your f3-knight and Catalan structure intact without tangling pieces."
+          ],
+          "tags": [
+            "bogo",
+            "bb4",
+            "bd2",
+            "nbxd2",
+            "check",
+            "catalan"
+          ],
+          "examples": [
+            {
+              "id": "trig-bb4-bogo",
+              "label": "Bogo …Bb4+ → Bd2",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "e6",
+                "c4",
+                "Bb4+",
+                "Bd2",
+                "Bxd2+",
+                "Nbxd2",
+                "O-O",
+                "g3"
+              ],
+              "decisionPly": 6,
+              "note": "Block with 4. Bd2, then recapture 5. Nbxd2 if Black trades.",
+              "quiz": true,
+              "quizPrompt": "Black gives check with 3…Bb4+. How do you block and recapture?"
+            },
+            {
+              "id": "trig-bb4-catalan",
+              "label": "Catalan …Bb4+ → Bd2",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "Bb4+",
+                "Bd2",
+                "Bxd2+",
+                "Nbxd2",
+                "O-O",
+                "Bg2"
+              ],
+              "decisionPly": 8,
+              "note": "Same Bd2 → Nbxd2 recipe in the Catalan check."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "inCheck": true,
+                "pieces": [
+                  "bb4"
+                ]
+              },
+              "play": "Bd2",
+              "reason": "Check on b4 (…Bb4+) → block with Bd2, then recapture Nbxd2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-qg",
+      "step": "3",
+      "title": "Special Replies to 1. d4 d5 2. c4",
+      "subtitle": "Concrete responses to the three non-standard replies to the Queen’s Gambit.",
+      "rules": [
+        {
+          "id": "spec-qga",
+          "trigger": "…dxc4 before g3 (QGA vs Catalan split)",
+          "action": "Before g3 → e3 (then a4! vs …b5 / Bxc4) · After g3 → stay Catalan",
+          "summary": "Whenever Black takes …dxc4 before you’ve played g3, enter QGA with e3 (punishing …b5 with a4! and reclaiming c4 with Bxc4). Once g3 is already played, stay Catalan (Bg2 → O-O → Qc2).",
+          "details": [
+            "Applies to 2…dxc4, 1…Nf6 2. Nf3 d5 3. c4 dxc4, and 3. Nf3 dxc4 after 2…e6 or 2…c6 (all → e3).",
+            "Against …b5: a4! undermines the pawn chain (in 2…dxc4 3. e3 b5 4. a4 c6 5. axb5 cxb5 6. Qf3 wins a8; in Slav 4. e3 b5 5. a4! is #1).",
+            "Tactical bonus vs 2…Nc6 3. Nf3 dxc4: 4. d5! (+0.90) bounces the knight since Nf3 covers e5 and d5 is unguarded.",
+            "Against 4…Be6 (trying to cling to c4): develop 5. Nc3 instead of 5. Bxc4."
+          ],
+          "tags": [
+            "qga",
+            "dxc4",
+            "e3",
+            "a4",
+            "b5",
+            "trap",
+            "nf3",
+            "bxc4",
+            "nc3",
+            "catalan"
+          ],
+          "examples": [
+            {
+              "id": "spec-qga-e3",
+              "label": "2…dxc4 → 3. e3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "dxc4",
+                "e3",
+                "Nf6",
+                "Nf3",
+                "e6",
+                "Bxc4"
+              ],
+              "decisionPly": 4,
+              "note": "Before g3 is played, quiet 3. e3 prepares Bxc4 and sets the 3…b5 4. a4! trap.",
+              "quiz": true,
+              "quizPrompt": "Queen’s Gambit Accepted (2…dxc4, before g3). What is your move 3?"
+            },
+            {
+              "id": "spec-qga-e6-dxc4",
+              "label": "2…e6 3. Nf3 dxc4 → 4. e3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "dxc4",
+                "e3",
+                "Nf6",
+                "Bxc4"
+              ],
+              "decisionPly": 6,
+              "avoid": "g3",
+              "note": "Still no g3 on the board → play 4. e3 (+0.30 vs 4. g3 +0.12) to transpose straight into your QGA lines.",
+              "quiz": true,
+              "quizPrompt": "After 1. d4 d5 2. c4 e6 3. Nf3 dxc4 (g3 not played yet). Your move 4?"
+            },
+            {
+              "id": "spec-qga-a4",
+              "label": "3…b5 trap → 4. a4!",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "dxc4",
+                "e3",
+                "b5",
+                "a4",
+                "c6",
+                "axb5",
+                "cxb5",
+                "Qf3"
+              ],
+              "decisionPly": 6,
+              "note": "4. a4! traps Black if they try to defend c4 with …b5 and …c6 (6. Qf3 hits a8).",
+              "quiz": true,
+              "quizPrompt": "QGA after 3. e3 b5. How do you punish Black trying to hold the pawn?"
+            },
+            {
+              "id": "spec-qga-be6",
+              "label": "4…Be6 → 5. Nc3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "dxc4",
+                "e3",
+                "Nf6",
+                "Nf3",
+                "Be6",
+                "Nc3"
+              ],
+              "decisionPly": 8,
+              "note": "When Black tries to guard c4 with 4…Be6, play 5. Nc3 instead of capturing."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "last": "dxc4",
+                "pieces": [
+                  "pc4",
+                  "Pd4",
+                  "Pe2",
+                  "nc6",
+                  "Nf3"
+                ],
+                "absent": [
+                  "Pg3",
+                  "pe6",
+                  "nf6"
+                ],
+                "legal": [
+                  "d5"
+                ]
+              },
+              "play": "d5",
+              "reason": "…dxc4 with Nc6 out, Nf3 covering e5, and d5 unguarded → bounce Nc6 with d5!."
+            },
+            {
+              "when": {
+                "last": "dxc4",
+                "pieces": [
+                  "pc4",
+                  "Pd4",
+                  "Pe2"
+                ],
+                "absent": [
+                  "Pg3"
+                ]
+              },
+              "play": "e3",
+              "avoid": "g3",
+              "reason": "…dxc4 before g3 is played → enter QGA with e3 (reclaim with Bxc4, punish …b5 with a4!)."
+            },
+            {
+              "when": {
+                "last": "dxc4",
+                "pieces": [
+                  "pc4",
+                  "Pd4",
+                  "Pg3",
+                  "Bf1"
+                ]
+              },
+              "play": "Bg2",
+              "reason": "…dxc4 after g3 is already played → stay Catalan (Bg2 → O-O → Qc2)."
+            },
+            {
+              "when": {
+                "last": "dxc4",
+                "pieces": [
+                  "pc4",
+                  "Pd4",
+                  "Pg3",
+                  "Qd1"
+                ]
+              },
+              "play": "Qc2",
+              "reason": "…dxc4 after g3 is already played → stay Catalan (Bg2 → O-O → Qc2)."
+            }
+          ]
+        },
+        {
+          "id": "spec-marshall",
+          "trigger": "Marshall Defense (2…Nf6)",
+          "action": "3. cxd5 → 4. e4 vs …Nxd5, 4. Nc3 vs …Qxd5",
+          "summary": "Punish 2…Nf6 by taking 3. cxd5 right away: claim the full center with 4. e4 against 3…Nxd5, or gain tempo with 4. Nc3 against 3…Qxd5.",
+          "details": [
+            "Upgraded from 4. Nf3 → 4. e4 vs 3…Nxd5 to grab the full center immediately."
+          ],
+          "tags": [
+            "marshall",
+            "nf6",
+            "cxd5",
+            "e4",
+            "nc3",
+            "nxd5",
+            "qxd5"
+          ],
+          "examples": [
+            {
+              "id": "spec-marshall-e4",
+              "label": "3…Nxd5 → 4. e4",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "Nf6",
+                "cxd5",
+                "Nxd5",
+                "e4",
+                "Nf6",
+                "Nc3"
+              ],
+              "decisionPly": 6,
+              "avoid": "Nf3",
+              "note": "Take the full center with 4. e4 (instead of 4. Nf3) to punish 3…Nxd5.",
+              "quiz": true,
+              "quizPrompt": "Marshall Defense after 3. cxd5 Nxd5. What is your upgraded move 4?"
+            },
+            {
+              "id": "spec-marshall-nc3",
+              "label": "3…Qxd5 → 4. Nc3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "Nf6",
+                "cxd5",
+                "Qxd5",
+                "Nc3",
+                "Qa5",
+                "Nf3"
+              ],
+              "decisionPly": 6,
+              "note": "Develop with tempo against the queen using 4. Nc3.",
+              "quiz": true,
+              "quizPrompt": "Marshall Defense after 3. cxd5 Qxd5. What is your move 4?"
+            }
+          ]
+        },
+        {
+          "id": "spec-albin",
+          "trigger": "Albin Countergambit (2…e5)",
+          "action": "3. dxe5 d4 4. a3 Nc6 5. Nf3 Bg4 6. Nbd2",
+          "summary": "Accept 3. dxe5, stop …Bb4+ with 4. a3, then build Nf3 + Nbd2 (and 7. h3 vs …Nge7).",
+          "details": [
+            "4. a3 prevents the annoying …Bb4+ check and clears b4/e3 ideas cleanly."
+          ],
+          "tags": [
+            "albin",
+            "e5",
+            "dxe5",
+            "a3",
+            "nbd2",
+            "h3"
+          ],
+          "examples": [
+            {
+              "id": "spec-albin-a3",
+              "label": "3…d4 → 4. a3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e5",
+                "dxe5",
+                "d4",
+                "a3",
+                "Nc6",
+                "Nf3",
+                "Bg4",
+                "Nbd2",
+                "Nge7",
+                "h3"
+              ],
+              "decisionPly": 6,
+              "note": "Play 4. a3 to take away …Bb4+, then follow with 5. Nf3, 6. Nbd2, and 7. h3 vs …Nge7.",
+              "quiz": true,
+              "quizPrompt": "Albin Countergambit after 3. dxe5 d4. What is your move 4?"
+            },
+            {
+              "id": "spec-albin-nbd2",
+              "label": "5…Bg4 → 6. Nbd2 → 7. h3",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e5",
+                "dxe5",
+                "d4",
+                "a3",
+                "Nc6",
+                "Nf3",
+                "Bg4",
+                "Nbd2",
+                "Nge7",
+                "h3"
+              ],
+              "decisionPly": 10,
+              "note": "Complete queenside coordination with 6. Nbd2, then ask the bishop the question with 7. h3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fianchetto",
+      "step": "4",
+      "title": "Core Fianchetto Plan (d4 + c4 + Nf3 + g3 + Bg2 + O-O)",
+      "subtitle": "Once none of the triggers above apply, castle with Nf3 → c4 → g3 → Bg2 → O-O, then split on one question.",
+      "rules": [
+        {
+          "id": "core-catalan",
+          "trigger": "Did Black play …d5? (Catalan)",
+          "action": "7. Qc2 → 8. Rd1 → 9. Nbd2 → e4",
+          "summary": "Unify every Closed Catalan setup under 7. Qc2, preparing Rd1, Nbd2, and the e4 break.",
+          "details": [
+            "Rule of thumb: never play Nc3 after Qc2 while c4/d5 tension is still on the board.",
+            "If Black takes …dxc4: recapture Qxc4 (or play Nbd2 against …Bd6).",
+            "If Black rushes 7…e5? (in …Bd6): punish with 8. cxd5 cxd5 9. dxe5 Nxe5 10. Nc3!."
+          ],
+          "tags": [
+            "catalan",
+            "d5",
+            "qc2",
+            "rd1",
+            "nbd2",
+            "e4",
+            "bd6",
+            "be7",
+            "dxc4"
+          ],
+          "examples": [
+            {
+              "id": "core-catalan-be7",
+              "label": "Closed Catalan (5…Be7) → 7. Qc2",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "c6",
+                "Bg2",
+                "Be7",
+                "O-O",
+                "O-O",
+                "Qc2",
+                "Nbd7",
+                "Rd1",
+                "b6",
+                "Nbd2"
+              ],
+              "decisionPly": 12,
+              "avoid": "Nc3",
+              "note": "Black played …d5, so start the Catalan plan with 7. Qc2 (not 7. Nc3), then Rd1 → Nbd2 → e4.",
+              "quiz": true,
+              "quizPrompt": "Core fianchetto done and Black has …d5 (Closed Catalan vs …Be7). Move 7?"
+            },
+            {
+              "id": "core-catalan-bd6",
+              "label": "Closed Catalan (5…Bd6) → 7. Qc2",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "c6",
+                "Bg2",
+                "Bd6",
+                "O-O",
+                "Nbd7",
+                "Qc2",
+                "O-O",
+                "Rd1"
+              ],
+              "decisionPly": 12,
+              "avoid": "Nbd2",
+              "note": "Same 7. Qc2 move order against …Bd6 so both Closed Catalans share one plan."
+            },
+            {
+              "id": "core-catalan-e5",
+              "label": "vs rushed 7…e5? → 8. cxd5",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "c6",
+                "Bg2",
+                "Bd6",
+                "O-O",
+                "Nbd7",
+                "Qc2",
+                "e5",
+                "cxd5",
+                "cxd5",
+                "dxe5",
+                "Nxe5",
+                "Nc3"
+              ],
+              "decisionPly": 14,
+              "note": "Punish premature 7…e5? with 8. cxd5 cxd5 9. dxe5 Nxe5 10. Nc3! — now c4/d5 tension is gone so Nc3 shines.",
+              "quiz": true,
+              "quizPrompt": "In the …Bd6 Closed Catalan, Black rushes 7…e5?. How do you punish it?"
+            },
+            {
+              "id": "core-catalan-dxc4",
+              "label": "…dxc4 → Qxc4",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "c6",
+                "Bg2",
+                "Be7",
+                "O-O",
+                "O-O",
+                "Qc2",
+                "dxc4",
+                "Qxc4"
+              ],
+              "decisionPly": 14,
+              "note": "When Black takes …dxc4 against Qc2, simply recapture Qxc4 (or Nbd2 vs …Bd6)."
+            },
+            {
+              "id": "core-catalan-bd6-dxc4",
+              "label": "…Bd6 & …dxc4 → Nbd2",
+              "moves": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nf3",
+                "Nf6",
+                "g3",
+                "c6",
+                "Bg2",
+                "Bd6",
+                "O-O",
+                "Nbd7",
+                "Qc2",
+                "dxc4",
+                "Nbd2"
+              ],
+              "decisionPly": 14,
+              "note": "Against …Bd6 + …dxc4, develop 8. Nbd2 to recapture with the knight and target c4 cleanly."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "pieces": [
+                  "Pd4",
+                  "Pc4",
+                  "Nf3",
+                  "Pg3",
+                  "Bg2",
+                  "Kg1",
+                  "Qd1",
+                  "Nb1",
+                  "pd5"
+                ]
+              },
+              "play": "Qc2",
+              "avoid": "Nc3",
+              "reason": "Fianchetto done + Black played …d5 (Catalan) → Qc2 → Rd1 → Nbd2 → e4."
+            }
+          ]
+        },
+        {
+          "id": "core-non-d5",
+          "trigger": "Did Black NOT play …d5? (KID / QID / Modern)",
+          "action": "7. Nc3 → then e4 (or Qc2)",
+          "summary": "With no …d5 pawn on the board, put the knight on its active c3 square immediately, then look for e4.",
+          "details": [
+            "Against Fianchetto KID 6…c5: keep 7. Nc3! It keeps Bg2 open, stops 7…b5 cold, and lets you play 8. d5 Na5 (winning a tempo) or 8. dxc5 against 7…Nc6.",
+            "Boundary with §2: early …c5 (before Bg2) → d5; post-O-O fianchetto (no …d5) → 7. Nc3."
+          ],
+          "tags": [
+            "kid",
+            "qid",
+            "modern",
+            "nc3",
+            "e4",
+            "c5",
+            "bg2",
+            "fianchetto"
+          ],
+          "examples": [
+            {
+              "id": "core-kid-main",
+              "label": "KID (6…Nbd7) → 7. Nc3",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "g6",
+                "c4",
+                "Bg7",
+                "g3",
+                "d6",
+                "Bg2",
+                "O-O",
+                "O-O",
+                "Nbd7",
+                "Nc3",
+                "e5",
+                "e4"
+              ],
+              "decisionPly": 12,
+              "note": "No …d5 on the board → 7. Nc3 immediately, followed by e4.",
+              "quiz": true,
+              "quizPrompt": "Core fianchetto done and Black did NOT play …d5 (KID). Move 7?"
+            },
+            {
+              "id": "core-kid-c5",
+              "label": "KID 6…c5 → keep 7. Nc3",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "g6",
+                "c4",
+                "Bg7",
+                "g3",
+                "d6",
+                "Bg2",
+                "O-O",
+                "O-O",
+                "c5",
+                "Nc3",
+                "Nc6",
+                "d5",
+                "Na5"
+              ],
+              "decisionPly": 12,
+              "avoid": "d5",
+              "note": "Keep 7. Nc3 (not 7. d5): keeps Bg2 open, stops 7…b5, and against 7…Nc6 gives you 8. d5 Na5 or 8. dxc5.",
+              "quiz": true,
+              "quizPrompt": "Fianchetto KID after 6…c5 (castled, Bg2 is out). Your move 7?"
+            },
+            {
+              "id": "core-qid",
+              "label": "QID (…b6) → 7. Nc3",
+              "moves": [
+                "d4",
+                "Nf6",
+                "Nf3",
+                "e6",
+                "c4",
+                "b6",
+                "g3",
+                "Bb7",
+                "Bg2",
+                "Be7",
+                "O-O",
+                "O-O",
+                "Nc3",
+                "Ne4",
+                "Qc2"
+              ],
+              "decisionPly": 12,
+              "note": "No …d5 in the QID either → 7. Nc3 right away, then Qc2 / e4."
+            }
+          ],
+          "match": [
+            {
+              "when": {
+                "pieces": [
+                  "Pd4",
+                  "Pc4",
+                  "Nf3",
+                  "Pg3",
+                  "Bg2",
+                  "Kg1",
+                  "Qd1",
+                  "Nb1"
+                ],
+                "absent": [
+                  "pd5"
+                ]
+              },
+              "play": "Nc3",
+              "reason": "Fianchetto done + no …d5 (KID / QID / Modern) → Nc3 immediately, then e4."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "syncChecklist": [
+    {
+      "id": "sync-marshall-e4",
+      "title": "Marshall 3…Nxd5: 4. Nf3 → 4. e4",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "Nf6",
+        "cxd5",
+        "Nxd5",
+        "e4",
+        "Nf6",
+        "Nc3"
+      ],
+      "decisionPly": 6,
+      "fromMove": "Nf3",
+      "toMove": "e4",
+      "note": "Grab the full center immediately after 3. cxd5 Nxd5."
+    },
+    {
+      "id": "sync-1nc6",
+      "title": "1. d4 Nc6: 2. c4 → 2. Nf3",
+      "moves": [
+        "d4",
+        "Nc6",
+        "Nf3",
+        "d5",
+        "c4"
+      ],
+      "decisionPly": 2,
+      "fromMove": "c4",
+      "toMove": "Nf3",
+      "note": "Keeps every non-d5/e5/c5 first move unified under 2. Nf3."
+    },
+    {
+      "id": "sync-e6-c5",
+      "title": "1. d4 e6 2. Nf3 c5: 3. c4 → 3. d5",
+      "moves": [
+        "d4",
+        "e6",
+        "Nf3",
+        "c5",
+        "d5",
+        "exd5",
+        "c4"
+      ],
+      "decisionPly": 4,
+      "fromMove": "c4",
+      "toMove": "d5",
+      "note": "Optional consistency swap: keeping 3. c4 (+0.21) is stronger than 3. d5 (−0.13) now that the 5…Nxd4 tail is trimmed.",
+      "optional": true
+    },
+    {
+      "id": "sync-benoni-nf3",
+      "title": "Benoni after 4…d6: 5. Nc3 → 5. Nf3",
+      "moves": [
+        "d4",
+        "c5",
+        "d5",
+        "e6",
+        "c4",
+        "exd5",
+        "cxd5",
+        "d6",
+        "Nf3"
+      ],
+      "decisionPly": 8,
+      "fromMove": "Nc3",
+      "toMove": "Nf3",
+      "note": "Develops Nf3 before Nc3 in the Modern Benoni."
+    },
+    {
+      "id": "sync-catalan-be7",
+      "title": "Closed Catalan (5…Be7 6. O-O O-O): 7. Nc3 → 7. Qc2",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nf3",
+        "Nf6",
+        "g3",
+        "c6",
+        "Bg2",
+        "Be7",
+        "O-O",
+        "O-O",
+        "Qc2",
+        "Nbd7",
+        "Rd1",
+        "b6",
+        "Nbd2"
+      ],
+      "decisionPly": 12,
+      "fromMove": "Nc3",
+      "toMove": "Qc2",
+      "note": "Plan: 7. Qc2 → 8. Rd1 → 9. Nbd2 → e4 (never Nc3 while c4/d5 tension remains)."
+    },
+    {
+      "id": "sync-catalan-bd6",
+      "title": "Closed Catalan (5…Bd6 6. O-O Nbd7): 7. Nbd2 → 7. Qc2",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nf3",
+        "Nf6",
+        "g3",
+        "c6",
+        "Bg2",
+        "Bd6",
+        "O-O",
+        "Nbd7",
+        "Qc2",
+        "e5",
+        "cxd5",
+        "cxd5",
+        "dxe5",
+        "Nxe5",
+        "Nc3"
+      ],
+      "decisionPly": 12,
+      "fromMove": "Nbd2",
+      "toMove": "Qc2",
+      "note": "Plan: 7. Qc2 → 8. Rd1 → 9. Nbd2 → e4; vs 7…e5, play 8. cxd5 cxd5 9. dxe5 Nxe5 10. Nc3."
+    },
+    {
+      "id": "sync-englund-f6",
+      "title": "Englund (3…Qe7 4. Bg5): verify 4…f6 5. exf6! gxf6 6. Bf4",
+      "moves": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bg5",
+        "f6",
+        "exf6",
+        "gxf6",
+        "Bf4"
+      ],
+      "decisionPly": 8,
+      "toMove": "exf6",
+      "note": "Verify 4…f6 5. exf6! gxf6 6. Bf4 is entered in Chessbook."
+    },
+    {
+      "id": "sync-slav-bg4",
+      "title": "Slav 4. g3 Bg4: 5. Qb3 → 5. Ne5",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "g3",
+        "Bg4",
+        "Ne5",
+        "Bf5",
+        "cxd5"
+      ],
+      "decisionPly": 8,
+      "fromMove": "Qb3",
+      "toMove": "Ne5",
+      "note": "Locked in: makes the …Bg4 (with Nf3 out) → kick with Ne5 first rule 2-for-2."
+    },
+    {
+      "id": "sync-e6-dxc4-e3",
+      "title": "QGD 3. Nf3 dxc4: 4. g3 → 4. e3",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nf3",
+        "dxc4",
+        "e3",
+        "Nf6",
+        "Bxc4"
+      ],
+      "decisionPly": 6,
+      "fromMove": "g3",
+      "toMove": "e3",
+      "note": "Before g3 is played, …dxc4 → e3 (+0.30 vs +0.12) transposes directly into your QGA book."
+    },
+    {
+      "id": "sync-c6-dxc4-e3",
+      "title": "Slav 3. Nf3 dxc4: 4. g3 → 4. e3",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4"
+      ],
+      "decisionPly": 6,
+      "fromMove": "g3",
+      "toMove": "e3",
+      "note": "Before g3 is played, …dxc4 → e3 (+0.38 vs +0.14) and meets 4…b5 with 5. a4! (+0.43)."
+    }
+  ]
+}
