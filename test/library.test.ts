@@ -17,11 +17,15 @@ describe('library', { timeout: 60_000 }, () => {
   it('exports the documented entry points', () => {
     for (const name of [
       'position', 'numbered', 'buildGraph', 'nodeAt', 'positions', 'positionsMatching', 'tallyBook',
-      'search', 'evaluate', 'evaluateMany', 'explore', 'boardRequest', 'boardUrl', 'chessApiKey', 'positionFacts', 'diagnoseMove', 'scoreFor',
+      'search', 'evaluate', 'evaluateMany', 'explore', 'boardRequest', 'boardUrl', 'chessApiKey', 'positionFacts', 'diagnoseMove', 'moveIdea', 'scoreFor',
       'RepertoireStore', 'withRepertoires', 'openRepertoire', 'findConsolidations', 'traceGame',
       'loadRuleset', 'listRulesetFiles', 'matchRulesForPosition', 'conditionHolds', 'auditRulesAgainstGraph',
       'ruleBoardLines', 'ruleQuizBoard', 'quizCardText', 'quizSpoilers', 'movesNamedIn',
-      'fetchGames', 'cachedGames', 'defaultChesscomUser', 'reviewGame', 'renderShots', 'Chess',
+      'fetchGames', 'cachedGames', 'selectGames', 'defaultChesscomUser', 'reviewGame', 'profileGames', 'renderShots', 'Chess',
+      'scorecardGames', 'ratingTrend', 'performanceRating', 'selfReview', 'revealSelfReview', 'selfReviewTally', 'loadSelfReviews', 'appendSelfReview',
+      'buildDrillCard', 'drillCardView', 'drillSpoilers', 'checkDrillAnswer', 'drillSchedule', 'dueDrillCards', 'drillStats', 'drillBoard',
+      'cardsFromDeck', 'isDrillDeck', 'candidateFromMove', 'quietCandidate', 'drillCandidates',
+      'loadDrillCards', 'loadDrillAttempts', 'addDrillCards', 'appendDrillAttempts', 'findDrillCard', 'verifyDrillCards', 'removeDrillCards', 'DRILLS_DIR',
     ]) {
       expect(lib, name).toHaveProperty(name);
     }
@@ -49,6 +53,20 @@ describe('library', { timeout: 60_000 }, () => {
     node('bin/../src/cli/main.ts', 'rep', 'import', 'test/fixtures/repertoire-white.pgn');
     expect(node('scripts/examples/pattern-scan.ts', 'white')).toMatch(/decisions with the c8 bishop out/);
     expect(node('scripts/examples/opening-exits.ts', 'white')).toMatch(/No cached games/);
+  });
+
+  it('selects cached games by the UTC date they ended', () => {
+    const game = (playedAt: string) => ({ url: playedAt, playedAt, timeClass: 'rapid' }) as lib.ArchivedGame;
+    const file = {
+      username: 'x',
+      fetchedAt: '',
+      games: ['2026-12-06T02:00:00.000Z', '2026-12-05T23:00:00.000Z', '2026-12-05T01:00:00.000Z', '2026-12-04T20:00:00.000Z'].map(game),
+    };
+    const days = (filter: lib.GameFilter) => lib.selectGames(file, filter).map(g => g.playedAt.slice(8, 13));
+    expect(days({ since: '2026-12-05' })).toEqual(['06T02', '05T23', '05T01']);
+    expect(days({ until: '2026-12-05' })).toEqual(['05T23', '05T01', '04T20']);
+    expect(days({ since: '2026-12-05', until: '2026-12-05' })).toEqual(['05T23', '05T01']);
+    expect(days({ since: '2026-12-05T12:00', limit: 1 })).toEqual(['06T02']);
   });
 
   it('resolves board API paths against the base', () => {

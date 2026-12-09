@@ -27,6 +27,8 @@ Everything about you lives in the data dir: `.data/` in the repo (git-ignored), 
 | `config.json` | `chesscomUsername` |
 | `rulesets/<side>-<name>.json` | your opening rulebooks, written with your coach (format: `skill/references/rules-format.md`, full examples in `test/fixtures/rulesets/`) |
 | `repertoires/`, `games/` | imported repertoires and fetched chess.com games |
+| `drills/` | drill cards (`bank.json`), the log of every attempt (`attempts.jsonl`), and any decks your coach wrote by hand |
+| `reviews/self-reviews.jsonl` | what you said about a game before seeing the engine's view of it |
 | `lichess-token`, `chess-api-key` | stored keys (0600; `LICHESS_TOKEN` / `CHESS_API_KEY` override) |
 | everything else | caches (engine evals, explorer frequencies) and board images; safe to delete |
 
@@ -41,12 +43,12 @@ The data dir is worth backing up, or keeping in its own private git repo. Point 
 | `bin/chess-coach` | entry point (symlink-safe) |
 | `src/index.ts` | public library API for scripts (`import … from 'chess-coach'`); see `skill/references/library.md` |
 | `scripts/examples/` | runnable library examples; `scratch/` (git-ignored) is for one-off scripts |
-| `src/cli/` | commands: `analysis` (eval/explore/facts/diagnose), `rep`, `rules`, `games`, `setup`, `keys` (key, board) |
-| `src/core/` | pure chess logic: repertoire graph, consolidation (setup + opponent-aware rules), rule descriptions, soundness, habits, move quality, clocks, board facts, diagnosis |
+| `src/cli/` | commands: `analysis` (eval/explore/facts/diagnose), `rep`, `rules`, `games`, `drills`, `setup`, `keys` (key, board) |
+| `src/core/` | pure chess logic: repertoire graph, consolidation (setup + opponent-aware rules), rule descriptions, soundness, habits, move quality, clocks, board facts, diagnosis, game profiles and trend numbers, drill cards, self-reviews |
 | `src/rules/` | JSON rulesets: schema, matcher and condition DSL, validation, audits (compliance, sync, gaps, what-if) |
 | `src/engine/` | Stockfish: single search (depth / movetime / searchmoves) and the cached parallel batch evaluator |
 | `src/sources/` | Lichess explorer, chess.com archive, chess.frk.gg board API |
-| `src/store/` | file stores: repertoires, games, JSON caches (atomic, merge-on-flush), stored API keys |
+| `src/store/` | file stores: repertoires, games, the drill bank and its attempts log, self-reviews, JSON caches (atomic, merge-on-flush), stored API keys |
 | `src/render/` | board-shot PNG/SVG renderer (headless Chrome) |
 | `skill/` | the agent skill (`SKILL.md` + references); read by agents run from this repo (AGENTS.md / `.claude/skills`) |
 | `test/fixtures/` | frozen sample repertoires and rulebooks the tests run against |

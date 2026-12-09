@@ -261,3 +261,117 @@ export async function diagnoseMove(fen: string, san: string, analyze: Analyze): 
   }
   return result;
 }
+
+export type MoveIdea = {
+  move: string;
+  /** What the mover would play next if the opponent passed, when that wins material or mates. */
+  threat?: { move: string; wins: string };
+  /** Follow-ups that work once the move is in and fail when played at once. */
+  prepares: {
+    /** The follow-up, in SAN. */
+    move: string;
+    /** The line where it works: the move, a reply, the follow-up and on. */
+    after: { line: string[]; evaluation: Evaluation };
+    /** The same plan played at once, the engine answering for the opponent. */
+    atOnce: { line: string[]; evaluation: Evaluation };
+    /**
+     * The opponent's move that answers the plan at once, where the two lines part.
+     * `availableAfter` says whether it could still be played at that point of the line that works.
+     */
+    stopper?: { move: string; san: string; availableAfter: boolean };
+  }[];
+};
+
+const legal = (fen: string, san: string) => {
+  try {
+    return new Chess(fen).move(san).san === san;
+  } catch {
+    return false;
+  }
+};
+const fenAfter = (fen: string, line: string[]) => {
+  const board = new Chess(fen);
+  for (const san of line) board.move(san);
+  return board.fen();
+};
+
+/** How far apart, in winning chances, a plan must be with and without the move to count as prepared by it. */
+const PREPARED_GAP = 10;
+
+/**
+ * What `san` is for, beyond what it touches: the threat it makes (seen by letting the opponent
+ * pass), and the follow-ups it prepares. A follow-up counts as prepared when the engine plays
+ * it after one of the opponent's `replies` best answers, it is already legal in `fen`, and the
+ * same plan played at once does clearly worse. The opponent's move where the two lines part is
+ * the one the move was played to rule out.
+ */
+export async function moveIdea(fen: string, san: string, analyze: Analyze, replies = 4): Promise<MoveIdea> {
+  const color = new Chess(fen).turn();
+  const played = new Chess(fen).move(san).san;
+  const afterFen = fenAfter(fen, [played]);
+  const pass = passed(afterFen);
+  const [after, next] = await Promise.all([
+    analyze(fen, [played], replies),
+    pass ? analyze(pass, [], 1) : Promise.resolve(null),
+  ]);
+  const idea: MoveIdea = { move: played, prepares: [] };
+
+  const nextMove = next?.moves[0];
+  if (pass && next && nextMove) {
+    const line = playLine(pass, nextMove.continuation);
+    const mates = mate(next.evaluation, color);
+    if (mates || balance(line, color) - balance(new Chess(pass), color) >= 2) {
+      // A capture is named by what it takes: the engine's line goes on to trades that blur it.
+      const taken = new Chess(pass).move(nextMove.san).captured;
+      idea.threat = {
+        move: moveInWords(pass, nextMove.san),
+        wins: mates ? 'a forced mate' : taken ? `a ${NAME[taken]}` : winnings(new Chess(pass), line, color),
+      };
+    }
+  }
+
+  // Replies close to the opponent's best: a follow-up that only works after a blunder was not prepared.
+  const best = after.moves[0] ? chances(after.moves[0].evaluation, color) : 0;
+  const plans = new Map<string, Analysis['moves'][number]>();
+  for (const reply of after.moves) {
+    const first = reply.continuation[1];
+    if (chances(reply.evaluation, color) - best > PREPARED_GAP) continue;
+    if (first && first !== played && !plans.has(first) && legal(fen, first)) plans.set(first, reply);
+  }
+
+  const found = await Promise.all(
+    [...plans].map(async ([first, reply]) => {
+      // reply.continuation is: their reply, our follow-up, their answer, our next move, …
+      const working = reply.continuation;
+      const line = [first];
+      let result = await analyze(fen, line, 1);
+      let answer = result.moves[0];
+      // Index in `working` of the opponent's move that `answer` stands in for.
+      let at = 2;
+      const second = working[3];
+      if (answer && answer.san === working[2] && second && legal(fenAfter(fen, [first, answer.san]), second)) {
+        line.push(answer.san, second);
+        result = await analyze(fen, line, 1);
+        answer = result.moves[0];
+        at = 4;
+      }
+      if (chances(reply.evaluation, color) - chances(result.evaluation, color) < PREPARED_GAP) return null;
+      const stopper =
+        answer && answer.san !== working[at]
+          ? {
+              move: moveInWords(fenAfter(fen, line), answer.san),
+              san: answer.san,
+              availableAfter: legal(fenAfter(afterFen, working.slice(0, at)), answer.san),
+            }
+          : undefined;
+      return {
+        move: first,
+        after: { line: [played, ...working.slice(0, 7)], evaluation: reply.evaluation },
+        atOnce: { line: [...line, ...(answer?.continuation.slice(0, 3) ?? [])], evaluation: result.evaluation },
+        ...(stopper && { stopper }),
+      };
+    }),
+  );
+  idea.prepares = found.filter(plan => plan !== null);
+  return idea;
+}

@@ -1,6 +1,6 @@
 /** Single-position tools: engine eval, Lichess explorer, board facts, move diagnosis. */
 import { ENGINE } from '../config.ts';
-import { diagnoseMove } from '../core/diagnosis.ts';
+import { type Diagnosis, diagnoseMove, type MoveIdea, moveIdea } from '../core/diagnosis.ts';
 import { describeLine, positionFacts, positionalFacts } from '../core/facts.ts';
 import type { Analysis, Evaluation } from '../core/protocol.ts';
 import { search } from '../engine/stockfish.ts';
@@ -130,8 +130,37 @@ export const factsCommand: Command = {
   },
 };
 
+/** A `moveIdea` result as lines of text; `ply` is the half-move count before the move. */
+export function ideaText(idea: MoveIdea, ply: number): string[] {
+  const lines: string[] = [];
+  if (idea.threat) lines.push(`Idea of ${idea.move}: threatens ${idea.threat.move}, winning ${idea.threat.wins}`);
+  for (const plan of idea.prepares) {
+    const stopper = plan.stopper
+      ? ` What answers it at once: ${plan.stopper.move}${plan.stopper.availableAfter ? '' : `, which is no longer possible after ${numbered(plan.after.line.slice(0, 2), ply)}`}.`
+      : '';
+    lines.push(
+      `Idea of ${idea.move}: prepares ${plan.move}. It works after ${numbered(plan.after.line, ply)} (${evalText(plan.after.evaluation)}). ` +
+        `At once: ${numbered(plan.atOnce.line, ply)} (${evalText(plan.atOnce.evaluation)}).${stopper}`,
+    );
+  }
+  return lines;
+}
+
+/** A `diagnoseMove` result as lines of text. */
+export function diagnosisText(result: Diagnosis): string[] {
+  return [
+    `${result.move}: winning chances ${result.chances.before}% → ${result.chances.after}% (lost ${result.chances.lost})`,
+    result.finding ? `Finding: ${result.finding}` : '',
+    result.better.length ? `Better: ${result.better.join(', ')}` : '',
+    result.reply ? `Reply: ${result.reply.move} (${result.reply.line.join(' ')})${result.reply.wins ? ` wins ${result.reply.wins}` : ''}` : '',
+    result.threatBefore ? `Threat before: ${result.threatBefore.move} wins ${result.threatBefore.wins}${result.threatBefore.stillThere ? ' (still there)' : ''}` : '',
+    result.best ? `Engine: ${result.best.move} (${result.best.line.join(' ')})${result.best.wins ? ` wins ${result.best.wins}` : ''}` : '',
+    result.positional ? `After move: ${result.positional.afterMove.join('; ')}\nAfter best: ${result.positional.afterBest.join('; ')}` : '',
+  ].filter(Boolean);
+}
+
 export const diagnoseCommand: Command = {
-  summary: 'What a move missed or allowed (engine + board facts), from the given position.',
+  summary: 'What a move missed or allowed, and what the engine\'s move is for (engine + board facts).',
   usage: `${POSITION_USAGE} --move SAN [--time SECONDS]`,
   async run(argv) {
     const { flags, args } = parse(argv, {
@@ -143,21 +172,10 @@ export const diagnoseCommand: Command = {
     if (!move) throw new UserError(400, '--move is required');
     const pos = position(args.join(' '), str(flags, 'fen'));
     const movetimeMs = (num(flags, 'time') ?? 2) * 1000;
-    const result = await diagnoseMove(pos.fen, move, (fen, moves = [], multiPV) =>
-      search(fen, moves, { movetimeMs, multiPV }),
-    );
-    emit(flags, result, () =>
-      [
-        `${result.move}: winning chances ${result.chances.before}% → ${result.chances.after}% (lost ${result.chances.lost})`,
-        result.finding ? `Finding: ${result.finding}` : '',
-        result.better.length ? `Better: ${result.better.join(', ')}` : '',
-        result.reply ? `Reply: ${result.reply.move} (${result.reply.line.join(' ')})${result.reply.wins ? ` wins ${result.reply.wins}` : ''}` : '',
-        result.threatBefore ? `Threat before: ${result.threatBefore.move} wins ${result.threatBefore.wins}${result.threatBefore.stillThere ? ' (still there)' : ''}` : '',
-        result.best ? `Engine: ${result.best.move} (${result.best.line.join(' ')})${result.best.wins ? ` wins ${result.best.wins}` : ''}` : '',
-        result.positional ? `After move: ${result.positional.afterMove.join('; ')}\nAfter best: ${result.positional.afterBest.join('; ')}` : '',
-      ]
-        .filter(Boolean)
-        .join('\n'),
-    );
+    const analyze = (fen: string, moves: string[] = [], multiPV?: number) => search(fen, moves, { movetimeMs, multiPV });
+    const result = await diagnoseMove(pos.fen, move, analyze);
+    // The engine's move when the played one fell short of it, else the played move itself.
+    const idea = await moveIdea(pos.fen, result.best?.move ?? result.move, analyze);
+    emit(flags, { ...result, idea }, () => [...diagnosisText(result), ...ideaText(idea, plyOf(pos.fen))].join('\n'));
   },
 };

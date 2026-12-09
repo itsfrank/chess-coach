@@ -46,14 +46,23 @@ The `C` in the examples is `chess-coach`. Show positions on the user's board (ch
 
 ## 5. Game debrief
 
-1. `C games fetch`, then `C games list --limit 10`.
-2. `C games review '#N'` gives accuracy, errors with clock notes, and turning points.
-3. For each turning point, `C diagnose "<moves before>" --move <played>` explains what was missed from the board and the engine, not from your own eye.
-4. Opening adherence:
+For one game, start at step 3. For several (an evening's session, a week), read them together first. Explaining the biggest blunder of each game is the least a review can say, and the user has usually seen those moves already.
+
+1. `C games fetch`, then `C games list --limit 10`. Dates are UTC, taken when the game ended, so an evening session can carry the next day's date. If the student hasn't spoken about a game yet, hear them first: `C games self-review '#N'` gives the questions and records the answers before anything from the engine is shown (section 9).
+2. `C games profile --time-class rapid --since 2026-12-05` (or `--limit N`) reviews the set and prints what shows only across games. Read it before you open any single game:
+   - **The session in order.** Results, the break before each game, average think, clock left. A game started seconds after a loss and played fast, or a loss with most of the clock unused, is a finding about the session and not about a position.
+   - **Swing.** Wins that were lost positions and losses that were won. The record alone can flatter or hide.
+   - **Where the errors fall**, by move number, think time, and standing before the move. Read each rate against the number of moves in its bucket. Long thinks come with hard positions, so a high error rate there says the thinking isn't finding the answer, not that thinking hurts.
+   - **Chances handed back** after an opponent's error, and **moves the engine wanted more than once** in one game. A king left in the centre for six moves is one decision, however many errors it is counted as.
+3. Choose one or two games to go deep on and say why those. The profile usually points at them, and they aren't always the worst losses: a win from a lost position or a quiet game that drifted can teach more.
+4. In each chosen game, `C games review '#N'` lists every error in order with clock notes. Read it as a chain rather than a list:
+   - Where did the game first get harder, and what decision led to the position in which the losing tactic existed? The final blow is the last link, and often the least instructive.
+   - `C diagnose "<moves before>" --move <played>` on the links that matter explains what was missed from the board and the engine, not from your own eye. Its `Idea of …` lines say what the better move was for (its threat, and the follow-up that only works once it is played). Read them before you explain that move.
+   - `C facts` before you claim anything about attacked or loose pieces.
+5. Opening adherence:
    - `C rules check-game <side|rulebook> "<moves>"` for one game.
    - `C rules check-game <side|rulebook> --last 30` for recent habits.
-5. Use `C facts` before you claim anything about attacked or loose pieces.
-6. Compare the turning points with the leaks in `student.md`. A mistake that repeats an old one is worth more of the conversation than a new one, and a new one that shows up twice belongs in that file.
+6. Read `student.md` for who you are talking to, and let the games say what happened. When the set shows something the notes don't mention, that is the news. A leak the notes already name is worth a line, with what was different this time. Add to the notes only what showed up more than once, and correct a leak the games no longer support.
 
 The commands find the moments. What the user was thinking at each one is something only they can tell you, and it usually decides what is worth saying about it.
 
@@ -78,3 +87,21 @@ On the shared board, give each turning point its own short line that starts at t
 6. Write `rulesets/<side>-<name>.json` in the data dir, with `repertoire: "X"`, examples and detectors. Iterate `C rules validate` and `C rules audit <rulebook>` until there are zero exceptions.
 7. Use the gaps to test the rules: for each `C rep gaps X` entry, compare the rule's move with the engine. A rule that answers gaps soundly is worth more than another memorized line.
 8. Add a `syncChecklist` with what to change or add in Chessbook. Offer `C rules quiz <rulebook> --board` for drilling.
+
+## 8. Drill cards
+
+Format, grading and scheduling are in `drills.md`. In short:
+
+1. **Build.** Write cards by hand (`drills.md` has the format), or get proposals: `C drill candidates --time-class rapid --since 2026-12-01 --sound 2 --quiet 2 --out scratch/candidates.json`.
+2. **Check every card before it is used.** `C diagnose "<moves>" --move <the game move>` for what the move allowed, `C facts "<moves>"` for what is attacked or loose, `C eval "<moves>" --only a,b,c --depth 20` to compare the accepted moves with each other. Widen `accept` to every move that holds. Drop a card whose answer you can't state in a sentence.
+3. `C drill add <file>`, then `C drill verify <id…> --how "diagnose + eval --depth 20"`. Unverified cards stay out of `drill due`.
+4. **Session.** `C drill due --limit 5` and put the cards to the student one at a time (`C shot` for chat, `C drill due --board` for the shared board). Their answer comes first; `C drill grade <id> …` records it and shows you the answer to explain.
+5. `C drill stats` now and then. A card passed at first sight and failed a week later is the finding; so is a tag whose re-tests keep failing.
+
+## 9. The weekly numbers and the self-review
+
+1. `C games fetch`, then `C games self-review --time-class rapid` lists the games not won that the student hasn't spoken about. For each one worth the time, ask the three questions (`C games self-review '#N'` prints them) and record the answers with `--turned`, `--saw`, `--check`. The engine's view comes back with the recording.
+2. `C games scorecard --time-class rapid --since <start of the block>` prints the trend table. Read the player's row against the opponents' row for the same games: a rate that is high for both is what the level looks like, and a gap between them is the leak.
+   - `--by 20` buckets by blocks of 20 games when weeks are uneven.
+   - "Clearly won, not won" and "Handed straight back" list the games and moves; those are the ones to open with `C games review '#N'`.
+3. Compare with the thresholds in `student.md`, and update it with the numbers and the date. Fractions first: 2 of 6 is not 33% of anything yet.

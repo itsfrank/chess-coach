@@ -1,0 +1,63 @@
+{
+  "deck": "sample-deck",
+  "built": "2026-01-10",
+  "format": "Candidate move shown. Student names the opponent's most forcing reply, then says play it or not (and what instead).",
+  "verified": "diagnose + eval --depth 20 on 2026-01-10",
+  "cards": [
+    {
+      "n": 1,
+      "game": "https://example.com/game/1",
+      "side": "white",
+      "move": 4,
+      "before": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4",
+      "candidate": "Nxe5",
+      "played_in_game": true,
+      "sound": false,
+      "reply": "Qg5 (queen d8 to g5, attacking knight e5 and pawn g2). In the game the opponent played Qe7, which is weaker.",
+      "best": "Nxd4 (+0.6); O-O and c3 are also fine",
+      "swing": "61% -> 46%",
+      "standing": "level"
+    },
+    {
+      "n": 2,
+      "game": "sample ref #7",
+      "side": "white",
+      "move": 4,
+      "clock": "9:12",
+      "before": "1. e4 e5 2. Nf3 d6 3. d4 Bg4",
+      "candidate": "dxe5",
+      "played_in_game": true,
+      "sound": true,
+      "reply": "Bxf3 (bishop takes the knight); then Qxf3 keeps the edge. dxe5 is the engine's first choice.",
+      "best": "dxe5 (+1.0)",
+      "standing": "better"
+    },
+    {
+      "n": 3,
+      "game": "https://example.com/game/3",
+      "side": "black",
+      "move": 3,
+      "before": "1. e4 e5 2. Qh5 Nc6 3. Bc4",
+      "candidate": "Nf6",
+      "played_in_game": false,
+      "sound": false,
+      "reply": "Qxf7# (the mate on f7 was already there before Nf6).",
+      "best": "g6 (0.0); Qe7 also holds",
+      "purpose": "A threat that was on the board before the move."
+    }
+  ],
+  "next_deck_candidates": ["#9 15.Kxg2"],
+  "attempts": [
+    {
+      "date": "2026-01-11",
+      "mode": "chat, board images",
+      "results": [
+        { "n": 1, "verdict": "correct", "note": "Named Qg5 and Nxd4." },
+        { "n": 2, "verdict": "correct, reply not named", "note": "Judged dxe5 fine." },
+        { "n": 3, "verdict": "wrong", "note": "Would have played it." }
+      ],
+      "summary": "2 of 3."
+    },
+    { "date": "2026-01-12", "card": 3, "result": "Named the mate this time, in their own words." }
+  ]
+}

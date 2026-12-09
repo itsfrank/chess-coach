@@ -18,6 +18,10 @@ export const RULESETS_DIR = process.env.CHESS_COACH_RULESETS || join(DATA_DIR, '
 export const STUDENT_FILE = join(DATA_DIR, 'student.md');
 export const GAMES_DIR = join(DATA_DIR, 'games');
 export const SHOTS_DIR = join(DATA_DIR, 'shots');
+/** The drill bank (`bank.json`), its attempts log (`attempts.jsonl`), and the coach's hand-written decks. */
+export const DRILLS_DIR = join(DATA_DIR, 'drills');
+/** What the student said about a game before seeing the engine's view of it. */
+export const SELF_REVIEWS_FILE = join(DATA_DIR, 'reviews', 'self-reviews.jsonl');
 export const EVAL_CACHE_FILE = join(DATA_DIR, 'eval-cache.json');
 export const FREQUENCY_CACHE_FILE = join(DATA_DIR, 'frequency-cache.json');
 export const BOOK_CACHE_FILE = join(DATA_DIR, 'book-cache.json');

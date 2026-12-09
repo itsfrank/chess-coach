@@ -1,6 +1,6 @@
 ---
 name: chess-coach
-description: "Agent toolkit for chess study via the `chess-coach` CLI: Stockfish eval, Lichess explorer frequencies, board facts and move diagnosis, board PNG screenshots, opening-repertoire consolidation (find/accept/dismiss simplifications, coverage gaps, pattern scans, PGN export/diff), human-authored repertoire rulesets (match, audit against the repertoire, check real games, quizzes), and chess.com game fetch/review. Use whenever the user wants to work on their opening repertoire or rules, check a position/line with an engine or the explorer, review their games, or needs a chess board image — including while driving the chess.frk.gg shared board."
+description: "Agent toolkit for chess study via the `chess-coach` CLI: Stockfish eval, Lichess explorer frequencies, board facts and move diagnosis, board PNG screenshots, opening-repertoire consolidation (find/accept/dismiss simplifications, coverage gaps, pattern scans, PGN export/diff), human-authored repertoire rulesets (match, audit against the repertoire, check real games, quizzes), chess.com game fetch/review with trend numbers and a self-first review flow, and a drill-card bank with hidden answers, an attempts log and spaced re-tests. Use whenever the user wants to work on their opening repertoire or rules, check a position/line with an engine or the explorer, review their games, drill positions, or needs a chess board image — including while driving the chess.frk.gg shared board."
 version: 0.1.0
 ---
 
@@ -26,6 +26,11 @@ Several things follow from that:
 
 - **Their ideas come first.** A rule the user came up with is one they already remember. When they offer a pattern or question a move, test it against the book (`rep scan`, `rules match`) and tell them how it holds up, including where it breaks. Adopt it when it's sound, even if your own proposal would save more decisions.
 - **Reasons live on the board.** Explain a move by what it does: the square, the piece, the line that punishes the alternative. The engine and the explorer tell you whether a reason is true and whether it matters. They aren't the reason. A user who asks "why" and gets a table of evals hasn't been answered.
+- **Know what a move is for before you teach it.** The piece a move touches is often not the point. A pawn that hits a bishop may be there to drive it off the one square from which it could answer a tactic somewhere else. Two checks tell you whether you have the idea:
+  - The explanation accounts for the size of the gap. Stopping a plan the engine rates at one pawn doesn't explain a move that is worth three.
+  - The follow-up fails without the move. `diagnose` prints this as "prepares X … At once: …", and `eval "<position> <follow-up>"` shows it for any line you want to try.
+
+  The engine's first line is the opponent's best defence, so it is often the line where the idea shows least. Look at what the other replies run into. Settle this before you name a pattern, tie the moment to the student's notes, or go looking for a rule. The rulebooks describe openings, and what a rule says about its own position isn't evidence about a middlegame.
 - **Practical weight counts as much as eval.** How often a position comes up at their level, how much there is to memorise, and what they already play all bear on a choice. A line they'd meet once in thousands of games doesn't earn a place in the book however sound it is. Small eval gaps are preference, and it helps to say so.
 - **Recall beats explanation.** People remember what they retrieve. Asking what they were thinking before you say what went wrong, quizzing what was just decided, and choosing the few moments that decided a game over annotating all of it are all ways to get them retrieving.
 - **Carry the session.** You can see the whole book and all their games; they can't. So say what you'd do next and why, hold an opinion, and tell them when you think they're working on the wrong thing. They decide.
@@ -37,6 +42,8 @@ Several things follow from that:
 - Leading with evals and search depth, or starting an engine sweep nobody asked for while the user wanted to talk about rules.
 - Delivering a finished report and never asking the user anything.
 - Calling a rule universal, or showing an example line, before checking it. The user caught it each time, and nothing costs trust faster.
+- Explaining the piece a move touches and missing what the move was for. A missed …h6 was explained as trapping a bishop, then as a rulebook idea (stopping Bh6), before the user pointed at the real point: it drove the bishop away from the square that blocked a pin. The right line was in the first engine output, listed second. A general pattern and a rule change had already been built on the wrong readings.
+- Reviewing a batch of games by explaining the biggest blunder in each, and concluding with a leak the notes already named. Every claim was correct and the user learned nothing new. How the session went, where in the game the errors clustered, and a win that had been a lost position were all in the data, unread.
 - Praise that wasn't true, such as celebrating a quiz in which most cards had errors. Warmth is welcome. The user also needs to know where they stand.
 - Setup talk inside a coaching reply: ports, backups, file paths.
 - Preparing rare lines in full, or treating a rule without exceptions as worth any eval cost.
@@ -66,15 +73,25 @@ Several things follow from that:
 | Engine lines | `chess-coach eval "<moves>" [--depth 20] [--multipv 3] [--only a4,Nc3]` |
 | What people play | `chess-coach explore "<moves>" [--ratings 1200,1400] [--speeds blitz,rapid,classical]` |
 | Board truth (no hallucinated geometry) | `chess-coach facts "<moves>" [--line "Nf3 Nc6 Bb5"]` |
-| Why a move is bad | `chess-coach diagnose "<moves before>" --move Nd4` |
+| Why a move is bad, and what the better one is for | `chess-coach diagnose "<moves before>" --move Nd4`. The `Idea of …` lines are about the engine's move (or the played move when it was the best one): the threat it makes, and any follow-up it prepares, shown next to the same follow-up played at once and the reply that stops it there |
 | Board image for chat/mobile | `chess-coach shot -m "<moves>" -a "e4:green:4. e4" -t "Title" [--flip]` → PNG path; embed with `![alt](/abs/path.png)`. Many boards: `--batch` JSON on stdin |
 | Numbered arrows for a line or plan | `shot -m "<position>" -l "Nf3 Nc6 Bb5"` draws the line played on from the shown position as numbered arrows (White blue, Black orange). `-p "Nbd2 Nf1 Ng3::Knight reroute"` draws one side's manoeuvre with the opponent passing. The side is taken from a `12...` hint, else the side to move, else the other side. Both flags take `<moves>[:color[/dashed][:label]]` and can be repeated, e.g. both sides' plans on one board. Engine-check a line before you draw it |
 | Let the user draw on a board | `shot … --format html -o <file>.html`, then `html_render` that path: an interactive board (whose move it is, blue/red arrows and squares, numbered in draw order unless the user turns 1 2 3 off) with a Copy button. The user pastes back text naming each arrow as a move by the piece on its start square, for either side (threats too). Arrows are replayed in draw order, so a line reads as moves. A bishop, rook or queen arrow that isn't a move comes back as a line listing the pieces on it. The paste ends with `shot` flags that redraw it. On a phone, arrows start with a sideways swipe, and up/down scrolls the chat |
 | Repertoires | `chess-coach rep …` (below) |
 | Written rules | `chess-coach rules …` (below) |
-| chess.com games | `chess-coach games fetch / list / show #N / review #N` |
+| chess.com games | `chess-coach games fetch / list / show #N / review #N`. `list`, `show` and `review` take `--time-class`, `--color`, `--opening`, `--since` / `--until` (UTC dates, when the game ended); with a filter, `#N` counts within it |
+| Several games at once | `chess-coach games profile [filters] [--limit 10]`: the session in the order played (break before each game, think time, clock left, wins from lost positions and losses from won ones), error rates by move number, think time and standing, chances handed back, engine moves put off. Same filters; its `#N` are the unfiltered ones, so `games review '#N'` opens that game. Start here when asked about more than one game |
+| The same few rates over time | `chess-coach games scorecard [filters] [--by week\|N]`: by ISO week or block of N games, for the player and for their opponents in the same games: clearly won games not won, error rate when +2 or better, blunder rate in level positions from move 13, fresh winning chances handed straight back, clock left at moves 30 and 40 when winning, performance rating; plus the rating step and performance over the last `--window` games when the games are one time class. Its `#N` open with `games review` |
+| What the student thinks, before the engine | `chess-coach games self-review` (below) |
+| Drill cards | `chess-coach drill …` (below) |
 
 Default chess.com user and Lichess token are configured in the data dir (`doctor` shows them).
+
+**Self-first review (`games self-review`).** People learn more from a game when they say what happened before they are told. This records the student's own account first and only then shows the engine's.
+- `games self-review` prints the tally and the games not won that have no self-review yet.
+- `games self-review '#N'` prints three questions to ask, with the game in front of them and nothing from the engine: on which move the game turned, what they saw of the danger there (never noticed it, saw it and misjudged it, saw it and chose to gamble), and whether their pre-move check ran on that move.
+- `games self-review '#N' --turned 24 --saw never --check no [--note "their words"]` puts the answers on record, then shows their biggest errors with the one they named marked, the diagnosis of the biggest, and the running tally (how often the check ran, what they saw, how often they named a turning point).
+- Ask before you run `games review` or `diagnose` on a game they haven't spoken about. `games review` says on stderr when a game not won has no self-review. It doesn't refuse: there are reasons to look at a game without the student.
 
 **Stored keys.** The Lichess token and, for users of the shared board, the chess.frk.gg API key are saved once in the data dir (0600 files), so don't ask the user for them and don't need `$CHESS_API_KEY` in the shell. `chess-coach key status [--check]` says which are stored and whether they still work, without printing values. If one is missing or rejected, ask the user to run `pbpaste | chess-coach key set chess` (or `… set lichess`; `key set lichess --from-board` pulls it from the board's settings) in their own terminal. Never put a key on a command line or in chat.
 
@@ -121,6 +138,18 @@ Refer to one rulebook by its id. `white` or `black` merges all of that side's ru
 - `rules check-game <rulebook|side> [--last 30]`: which rules the user broke in recent games. With moves instead: check one game.
 - `rules quiz <rulebook|side> [--section ID]`: a quiz deck. `--board` emits a chess.frk.gg `quizzes` payload. The payload never names an answer before the attempt: a prompt that does is swapped for a neutral one (with a note on stderr), and the hint is the rule's trigger only when the trigger doesn't give the move away. `rules validate` warns about prompts that need rewording. If you write your own cards or hints, hold them to the same standard.
 
+## Drill cards (`drill`)
+
+A card is a position with a hidden answer: a move to find (a set of moves counts as right), optionally the opponent's threat to name first, optionally a candidate move to judge. Cards, the append-only attempts log and the schedule live in `drills/` in the data dir. The format and the full recipe are in `references/drills.md`.
+
+- `drill add <file>` adds cards from JSON: a list of cards, a hand-written deck (`{deck, cards: [{n, before, candidate, sound, reply, best}]}`, with its attempts), or the output of `drill candidates`. It refuses a prompt or hint that names an answer.
+- `drill due [--limit 10] [--tag T]` lists what to put to the student now: re-tests first, then new cards. Its text and `--json` contain nothing hidden, so they are safe to relay. `--board` gives a chess.frk.gg `quizzes` payload. `drill show <id>` adds the hints.
+- `drill grade <id> [pass|partial|fail] [--threat SAN|none] [--play yes|no] [--move SAN] [--note …]` records the attempt and reveals the answer. Given the student's answer it checks it against the card. A move the card doesn't list is left to you: check it with `eval --only` before marking it either way.
+- `drill stats` shows first attempts and re-tests apart; the re-tests are the ones that say whether a card stuck. `drill list` is the coach's view of the bank, `drill show <id> --answer` one card with everything on it.
+- `drill candidates [game filters] [--sound N] [--quiet N] --out FILE` proposes cards from the player's reviewed games. They are proposals, marked with what to check. **A card nobody has checked is not served**: check it (`diagnose`, `facts`, `eval --only`), then `drill verify <id…> --how "…"`.
+
+A card's answer stays out of your chat message until the attempt is graded, as with any quiz.
+
 ## Workflows
 
 Step-by-step recipes are in `references/workflows.md`:
@@ -130,6 +159,8 @@ Step-by-step recipes are in `references/workflows.md`:
 - Chessbook re-import check
 - game debrief
 - pushing to the shared board
+- a drill session and building cards
+- the weekly numbers
 
 The recipes say which commands answer which question. They don't say how to talk to the user about the result; that's the Coaching section above.
 

@@ -69,6 +69,7 @@ Lower-level functions:
 | `boardRequest(method, path, body?, { base?, key?, timeoutMs? })` | chess.frk.gg API call with the stored key → `{ status, ok, contentType, body }`; `path` is relative to `/api` (`boardUrl(path)` shows the URL). Throws when no key is stored |
 | `positionFacts(fen)`, `positionalFacts(fen)`, `describeLine(fen, sans)` | board truth computed by the rules of chess |
 | `diagnoseMove(fen, san, analyzeFn)` | what a move missed; pass `(fen, moves, multiPV) => search(fen, moves, { movetimeMs: 2000, multiPV })` |
+| `moveIdea(fen, san, analyzeFn, replies?=4)` | what a move is for → `{ move, threat?, prepares: [{ move, after, atOnce, stopper? }] }`. `threat` is what the mover plays next if the opponent passes. Each `prepares` entry is a follow-up that works after the move and does clearly worse at once; `atOnce.line` is that attempt and `stopper` the opponent's move that answers it (`availableAfter: false` when the move took it away). Same `analyzeFn` as `diagnoseMove` |
 
 ### Rulesets
 - `loadRuleset(ref)` / `loadRulesetIfAny(ref)`: `ref` is a rulebook id (`black-benko`) or a side (all of that side's rulebooks merged).
@@ -85,10 +86,39 @@ Lower-level functions:
 
 ### Games
 - `defaultChesscomUser()`, `fetchGames(user, max?)` (network), `cachedGames(user)` → `{ username, games: ArchivedGame[] }`
-- `selectGames(file, { color, timeClass, opening, limit })`, `findGame(file, '#3' | url)`
+- `selectGames(file, { color, timeClass, opening, since, until, limit })`, `findGame(file, '#3' | url)`. `since` / `until` are UTC dates or timestamps (`'2026-12-05'`) compared with when the game ended, both ends included.
 - `ArchivedGame` = `{ url, playedAt, white, black, playerColor, result, timeClass, timeControl, opening, moves, clocks? }`
 - `reviewGame(moves, evals, bookPlies)`, `turningPoints(moves, review, side)`, `winChance(evaluation)`, `GameReviewService` (cached engine review)
+- `profileGames([{ game, review, ref? }], { errorLoss? })` → `GamesProfile`: reviewed games read together (what `games profile` prints). Everything in it is about the player's own moves:
+  - `games`: one row per game, oldest first: `outcome`, `accuracy`, `errors`, `avgThink`, `clockLeft`, `gapBefore` (seconds between the previous game's end and this one's start), `peak` / `trough` (the player's best and worst winning chances, with the move), `postponed` (an engine move preferred on more than one slip in that game).
+  - `byMoveNumber`, `byThinkTime`, `byStanding`: buckets of `{ label, moves, errors, lost }`.
+  - `opponentErrors`: `{ chances, kept, returned }`, the replies to an opponent's error.
+  - `errors`: every error, biggest first: `{ ref, ply, move, best, before, after, loss, think, clock, afterOpponentError }`.
+  - An error is a move that gave up `errorLoss` points of winning chances (default `PROFILE_ERROR_LOSS`, 10). Get each `review` from `GameReviewService`: `await service.evaluate(game.moves, signal, () => {})`, then `service.cachedReview(game.moves)`.
+- `scorecardGames([{ game, review, ref? }], { by?: 'week' | N, errorLoss?, blunderLoss? })` → `Scorecard`: the trend numbers `games scorecard` prints. `buckets` (oldest first, by ISO week or blocks of N games with the newest block full) and `total` are `ScorecardBucket`s: `{ label, from, to, record, performance, player, opponents }`. Each side is a `ScorecardSide`:
+  - `won`: `{ games, notWon, drawn, lost, rate, refs }`. A clearly won game has +3 or better after three of the side's own moves running.
+  - `ahead`: `{ moves, errors, rate }` over own moves played from +2 or better. `level`: `{ moves, blunders, rate }` over own moves from move 13 on, inside two pawns either way.
+  - `fresh`: `{ chances, returned, rate, at }`. The other side's move took this side from +1 or less to +3 or more; `returned` are the replies that went straight back to +1 or less.
+  - `clock`: `{ move30, move40 }`, each `{ games, median, lowest }` in seconds, over games where the side stood +2 or better after that move.
+  - Standings are pawns turned into winning chances by `winChance`, so they compare with `MoveReview.before` / `.after`. An error gives up `errorLoss` points (10), a blunder `blunderLoss` (`SCORECARD_BLUNDER_LOSS`, 20). `rate` is null when there was nothing to count.
+- `ratingTrend(games, { stepGames?: 30, window?: 90 })` → `{ current, step: { median, games }, performance: { rating, games } }`. Pass every cached game of one time class: the step is the median absolute rating change over the last decisive games, measured between consecutive games. `performanceRating(games)` is the opponents' average rating moved by the score along the Elo curve (null without opponent ratings).
+- Self-first review: `selfReview(game, { turned, saw, checkRan, note? })` makes the record of the student's answers (`saw` is a key of `SAW`: `never`, `misjudged`, `gambled`); `revealSelfReview(record, game, review)` adds `engine: { points, named, namedBiggest }`, the player's biggest errors and whether the move they named is within one move of one; `selfReviewTally(records)` counts how often the check ran (also over losses alone), what was seen, and how often a turning point was named. `loadSelfReviews()` gives the current record of each game from `reviews/self-reviews.jsonl`, and `appendSelfReview(record)` adds a line (the last line for a game counts).
 - Clock helpers: `parseTimeControl`, `moveThinkTimes`, `isTimeTrouble`, `isImpulsiveError`, `formatClock`
+
+### Drill cards
+Format and workflow: `drills.md`. The core is pure; the store reads and writes `DRILLS_DIR`.
+- `buildDrillCard(input: DrillCardInput, now?)` → `DrillCard`. Checks the position and every move, fills in the side, a neutral prompt and an id, and throws a `UserError` for anything wrong, including a prompt, hint or threat note that names an answer (`drillSpoilers(card)` lists those).
+- `drillCardView(card)` → `{ view, replaced }`: what the student may see (`id, side, fen, moves, prompt, hints, candidate?, asks`). Nothing hidden is in `view`.
+- `checkDrillAnswer(card, { move?, threat?, play? })` → `{ result, parts, said, unlisted? }`. `result` is `pass`, `partial`, `fail`, or null when nothing was given or the move is `unlisted` (neither accepted nor avoided: a coach decides).
+- `drillSchedule(cardId, attempts)` → `{ attempts, streak, lapses, last, intervalDays, dueAt }`, worked out from the log; `DRILL_STEPS` are the days after 0, 1, 2… passes in a row. `dueDrillCards(cards, attempts, { now?, limit?, tag?, unverified?, all? })` → `DueCard[]`, re-tests first. `drillStats(cards, attempts, now?)` → totals, `first` against `retests`, `last7Days`, `lapsed`, `byTag`.
+- `drillBoard(title, cards)` → `{ payload: { quizTitle, quizzes }, replaced }` for the shared board. A threat step is a quiz of its own.
+- `cardsFromDeck(deck)` → `{ cards: DrillCardInput[], attempts, notes }` for a hand-written deck (`isDrillDeck(value)` tells one from a list of cards). Prose is trusted for its first move only; `notes` says what was read.
+- Candidates, each taking the engine as `(fen, moves?, multiPV?) => Promise<Analysis>` (for example `(fen, moves = [], multiPV) => search(fen, moves, { depth: 20, multiPV })`):
+  - `candidateFromMove(moves, played, analyze, { margin?, lines? })` → `DrillCandidate[]`: a card showing `played`, plus a threat card for the same position when the move was a mistake and a threat was already there.
+  - `quietCandidate(moves, analyze, options?)` → a card where nothing is threatened, or null.
+  - `drillCandidates([{ game, review, ref? }], analyze, { minLoss?, perGame?, sound?, quiet?, margin?, lines?, fromMove?, onProgress? })` → candidates from reviewed games.
+  - A `DrillCandidate` is `{ kind: 'candidate' | 'threat' | 'quiet', card: DrillCardInput, check: string[], evidence }`. Its card never carries `verified`.
+- Store: `loadDrillCards()`, `loadDrillAttempts()`, `addDrillCards(inputs, { verified? })` → `{ added, updated, unchanged, unverified }` (all or nothing), `appendDrillAttempts(attempts)`, `findDrillCard(cards, ref)`, `verifyDrillCards(ids, how)`, `removeDrillCards(ids)`. Each takes a `dir` to work somewhere other than `DRILLS_DIR`.
 
 ### Images
 - `renderShots(specs: BoardSpec[], { outDir?, format?: 'png'|'svg', scale? })` returns `[{ path }]`. One Chrome session renders all the specs.
@@ -103,4 +133,4 @@ Lower-level functions:
 - `renderBoardWidget(spec)` → `{ html }`: the interactive drawing board behind `shot --format html`, for T3's `html_render`. It is self-contained and embeds chess.js to name the user's arrows.
 
 ### Config
-`DATA_DIR`, `RULESETS_DIR` (`<data dir>/rulesets`), `REPERTOIRES_DIR`, `SHOTS_DIR`, `STUDENT_FILE` (`<data dir>/student.md`), `ROOT`. `UserError` is for messages shown without a stack.
+`DATA_DIR`, `RULESETS_DIR` (`<data dir>/rulesets`), `REPERTOIRES_DIR`, `SHOTS_DIR`, `DRILLS_DIR` (`<data dir>/drills`), `STUDENT_FILE` (`<data dir>/student.md`), `ROOT`. `UserError` is for messages shown without a stack.

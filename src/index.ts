@@ -70,7 +70,7 @@ export {
   attackedBy,
   pinnedPieces,
 } from './core/facts.ts';
-export { diagnoseMove, type Diagnosis } from './core/diagnosis.ts';
+export { diagnoseMove, moveIdea, type Diagnosis, type MoveIdea } from './core/diagnosis.ts';
 export { scoreFor, verdictOf, auditMoves, reachProbabilities, type Verdict } from './core/soundness.ts';
 export type {
   Analysis,
@@ -164,12 +164,97 @@ export {
 } from './core/quality.ts';
 export { GameReviewService } from './review/game-review.ts';
 export {
+  profileGames,
+  PROFILE_ERROR_LOSS,
+  type GamesProfile,
+  type ProfiledGame,
+  type ProfileGameRow,
+  type ProfileBucket,
+  type ProfileError,
+  type ProfileMoment,
+} from './core/profile.ts';
+export {
+  scorecardGames,
+  ratingTrend,
+  performanceRating,
+  SCORECARD_BLUNDER_LOSS,
+  type Scorecard,
+  type ScorecardBucket,
+  type ScorecardSide,
+  type ScorecardClock,
+  type RatingTrend,
+} from './core/profile.ts';
+export {
+  selfReview,
+  revealSelfReview,
+  selfReviewTally,
+  SAW,
+  type Saw,
+  type SelfReview,
+  type SelfReviewAnswers,
+  type SelfReviewPoint,
+  type SelfReviewTally,
+} from './core/self-review.ts';
+export { loadSelfReviews, appendSelfReview } from './store/self-reviews.ts';
+export {
   parseTimeControl,
   moveThinkTimes,
   isTimeTrouble,
   isImpulsiveError,
   formatClock,
 } from './core/clock.ts';
+
+// ── drill cards ──────────────────────────────────────────────────────────────
+export {
+  buildDrillCard,
+  drillCardView,
+  drillSpoilers,
+  checkDrillAnswer,
+  threatFen,
+  drillSchedule,
+  dueDrillCards,
+  drillStats,
+  drillBoard,
+  cardsFromDeck,
+  isDrillDeck,
+  DRILL_STEPS,
+  DRILL_RESULTS,
+  type DrillCard,
+  type DrillCardInput,
+  type DrillCardView,
+  type DrillAnswer,
+  type DrillAttempt,
+  type DrillResult,
+  type DrillSchedule,
+  type DrillSource,
+  type DrillVerification,
+  type DrillStats,
+  type DrillTally,
+  type DueCard,
+  type DueOptions,
+  type DrillDeck,
+  type DrillDeckCard,
+} from './core/drills.ts';
+export {
+  candidateFromMove,
+  quietCandidate,
+  drillCandidates,
+  type DrillAnalyze,
+  type DrillCandidate,
+  type DrillCandidateKind,
+  type DrillCandidateOptions,
+  type CandidateOptions,
+} from './core/drill-candidates.ts';
+export {
+  loadDrillCards,
+  loadDrillAttempts,
+  addDrillCards,
+  appendDrillAttempts,
+  findDrillCard,
+  verifyDrillCards,
+  removeDrillCards,
+  type AddDrillOptions,
+} from './store/drills.ts';
 
 // ── board images ─────────────────────────────────────────────────────────────
 export { renderShots, type ShotOptions } from './render/board-shot.ts';
@@ -183,7 +268,7 @@ export {
 } from './render/board-render.ts';
 
 // ── config ───────────────────────────────────────────────────────────────────
-export { DATA_DIR, RULESETS_DIR, REPERTOIRES_DIR, SHOTS_DIR, STUDENT_FILE, ROOT } from './config.ts';
+export { DATA_DIR, RULESETS_DIR, REPERTOIRES_DIR, SHOTS_DIR, DRILLS_DIR, STUDENT_FILE, ROOT } from './config.ts';
 export { UserError } from './errors.ts';
 
 // ── convenience helpers for scripts ──────────────────────────────────────────

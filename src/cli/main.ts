@@ -4,6 +4,7 @@
  */
 import { UserError, errorMessage } from '../errors.ts';
 import { diagnoseCommand, evalCommand, exploreCommand, factsCommand } from './analysis.ts';
+import { drill } from './drills.ts';
 import { games } from './games.ts';
 import { board, key } from './keys.ts';
 import { rep } from './rep.ts';
@@ -32,7 +33,8 @@ const GROUPS: Record<string, { summary: string; run: (argv: string[]) => Promise
   },
   rep: { summary: 'Repertoires: import, inspect, consolidate (findings/accept/dismiss), analyze, gaps, scan, export.', run: rep },
   rules: { summary: 'Human-authored rulesets: show, match, audit vs repertoire, check games, quiz, validate.', run: rules },
-  games: { summary: 'chess.com games: fetch/cache, list, show, engine review.', run: games },
+  games: { summary: 'chess.com games: fetch/cache, list, show, engine review, profile, scorecard (trend numbers), self-review.', run: games },
+  drill: { summary: 'Drill cards with hidden answers: add (cards, decks), due, grade, stats, candidates from games.', run: drill },
   board: { summary: board.summary, run: leaf(board) },
   key: { summary: 'Stored API keys (chess.frk.gg, Lichess): set once, then every conversation uses them.', run: key },
   doctor: { summary: doctor.summary, run: leaf({ ...doctor, usage: 'chess-coach doctor' }) },

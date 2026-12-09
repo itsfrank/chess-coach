@@ -50,13 +50,23 @@ export async function fetchGames(user: string, max = 100, onProgress?: (line: st
   return file;
 }
 
-export type GameFilter = { color?: PlayerColor; timeClass?: string; limit?: number; opening?: string };
+export type GameFilter = {
+  color?: PlayerColor;
+  timeClass?: string;
+  limit?: number;
+  opening?: string;
+  /** UTC dates or timestamps (`2026-12-05`), compared with when the game ended; both ends included. */
+  since?: string;
+  until?: string;
+};
 
 export function selectGames(file: GameFile, filter: GameFilter = {}): ArchivedGame[] {
   return file.games
     .filter(game => !filter.color || game.playerColor === filter.color)
     .filter(game => !filter.timeClass || game.timeClass === filter.timeClass)
     .filter(game => !filter.opening || (game.opening ?? '').toLowerCase().includes(filter.opening.toLowerCase()))
+    .filter(game => !filter.since || game.playedAt >= filter.since)
+    .filter(game => !filter.until || game.playedAt.slice(0, filter.until.length) <= filter.until)
     .slice(0, filter.limit ?? file.games.length);
 }
 
