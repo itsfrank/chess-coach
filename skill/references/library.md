@@ -131,6 +131,9 @@ Format and workflow: `drills.md`. The core is pure; the store reads and writes `
   - Numbers appear by default when a sequence has 2+ moves. `step` puts a number on a plain arrow.
 - `renderBoardSvg(spec)` returns SVG text without needing Chrome.
 - `renderBoardWidget(spec)` → `{ html }`: the interactive drawing board behind `shot --format html`, for T3's `html_render`. It is self-contained and embeds chess.js to name the user's arrows.
+- `renderBoardEditor(spec)` → `{ html }`: the position editor behind `shot --edit`: the same page with movable pieces (tap then a dot, or drag anywhere), a side-to-move switch and flip. Its copied text gives the FEN, a piece list, the moves played or that it was set up by hand, and `shot` flags.
+- `renderQuizWidget(deck, { title? })` → `{ html, quizzes }`: the quiz page behind `shot --quiz`. `deck` is a chess.frk.gg quizzes payload (`{ quizTitle, quizzes }`); `readQuizDeck(json)` also takes a bare list or one quiz. Each quiz has `prompt`, a position (`moves` from `startFen`, or `fen`), and `steps: [{ answers: [{ san, verdict?: correct|good|wrong, feedback?, reply? }], hints? }]` or the shorthand `solution: [yourMove, reply, …]` with `alternatives`. Optional `hints`, `solutionNote`, `orientation`. Illegal answers throw when the page is built.
+  - Notes can draw (a widget extension the shared board ignores): an answer's `arrows` (`"d8g5:red"`, `"g5-e5"`) and `highlights` (`"e5,g2:orange"`) appear with its feedback, and the quiz's `solutionArrows` / `solutionHighlights` with the solution note. Arrows default to green, squares to yellow. In `feedback` and `solutionNote`, `{red:Qg5}` tints those words to match an arrow. A bad square or an unknown colour throws.
 
 ### Config
 `DATA_DIR`, `RULESETS_DIR` (`<data dir>/rulesets`), `REPERTOIRES_DIR`, `SHOTS_DIR`, `DRILLS_DIR` (`<data dir>/drills`), `STUDENT_FILE` (`<data dir>/student.md`), `ROOT`. `UserError` is for messages shown without a stack.

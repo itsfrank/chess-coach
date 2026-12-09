@@ -217,6 +217,24 @@ function getPieceSvg(color: 'w' | 'b', type: string): string {
   return cached;
 }
 
+/** Square colours of the rendered board. */
+export const BOARD_SQUARES = { light: LIGHT_SQUARE, dark: DARK_SQUARE };
+
+/**
+ * The twelve piece images as SVG `<symbol>`s with ids `pc-wK`, `pc-bN`, …
+ * (viewBox 0 0 45 45), for pages that draw pieces with `<use href="#pc-wK">`.
+ */
+export function pieceSymbolDefs(): string {
+  const out: string[] = [];
+  for (const color of ['w', 'b'] as const) {
+    for (const type of ['K', 'Q', 'R', 'B', 'N', 'P']) {
+      const inner = getPieceSvg(color, type).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+      out.push(`<symbol id="pc-${color}${type}" viewBox="0 0 45 45">${inner}</symbol>`);
+    }
+  }
+  return out.join('');
+}
+
 /** Resolves a named color (palette or alias) or `#hex`, with optional richer arrow tint. */
 export function resolveColor(raw: string, forArrow = false): string | null {
   const trimmed = raw.trim();

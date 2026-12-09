@@ -105,3 +105,11 @@ Format, grading and scheduling are in `drills.md`. In short:
    - `--by 20` buckets by blocks of 20 games when weeks are uneven.
    - "Clearly won, not won" and "Handed straight back" list the games and moves; those are the ones to open with `C games review '#N'`.
 3. Compare with the thresholds in `student.md`, and update it with the numbers and the date. Fractions first: 2 of 6 is not 33% of anything yet.
+
+## 10. Quizzes and positions in the chat (T3 Code)
+
+1. **Pick the deck.** Rules: `C rules quiz <rulebook> --board`. Due drill cards: `C drill due --board`. Or write one: `{ "quizTitle", "quizzes": [{ "prompt", "moves" or "fen", "steps": [{ "answers": [{ "san", "verdict", "feedback", "reply", "arrows", "highlights" }], "hints" }], "solutionNote" }] }` (`renderQuizWidget` in `library.md`). Engine-check every answer and every line a note draws.
+2. `… | C shot --quiz - -t "Title" -o scratch/quiz.html`, `html_preview` it at about 390 px for the height, then `html_render` it. Say nothing about the answers in the same message.
+3. When the paste comes back: read the summary first, then each miss. Check every move listed under "weren't prepared answers" (`C eval --fen "<fen>" --only <move>,<answer> --depth 20`) and say which held up. For drill cards, `C drill grade <id> … --mode widget` for each card, with the user's note as `--note`.
+4. To see a position the user has in mind, send `C shot --edit -o scratch/pos.html` (with `-m`/`--fen` to start from somewhere). Their paste has the FEN and a piece list. Work from those, not from a description in words.
+5. To have them point at an idea (a plan, the threat they feared), send the drawing board: `C shot -m "<moves>" --format html -o scratch/draw.html`.

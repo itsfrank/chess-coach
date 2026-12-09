@@ -259,6 +259,15 @@ export {
 // ── board images ─────────────────────────────────────────────────────────────
 export { renderShots, type ShotOptions } from './render/board-shot.ts';
 export { renderBoardWidget } from './render/board-widget.ts';
+export { renderBoardEditor } from './render/board-editor.ts';
+export {
+  renderQuizWidget,
+  readQuizDeck,
+  type QuizDeck,
+  type QuizInput,
+  type QuizAnswerInput,
+  type QuizVerdict,
+} from './render/board-quiz.ts';
 export {
   renderBoardSvg,
   LINE_COLORS,

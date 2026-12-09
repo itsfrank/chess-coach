@@ -18,6 +18,8 @@ import {
   type BoardSpec,
   type ResolvedBoard,
 } from './board-render.ts';
+import { renderBoardEditor } from './board-editor.ts';
+import { readQuizDeck, renderQuizWidget } from './board-quiz.ts';
 import { renderBoardWidget } from './board-widget.ts';
 
 import { SHOTS_DIR } from '../config.ts';
@@ -70,6 +72,13 @@ Card & output:
       --format <fmt>       png (default) | svg | html: an interactive board for T3's
                            html_render where the user draws arrows/squares and copies
                            them back as text
+      --edit               With html (implied): pieces move too, so the user can set up a
+                           position (spare pieces, turn, flip) and copy it back as FEN,
+                           piece list, moves played and arrows
+      --quiz <file|->      An html quiz deck for html_render from a chess.frk.gg quizzes
+                           payload (rules quiz --board, drill due --board): the student
+                           plays moves, gets feedback, hints and answers, and copies the
+                           results back. Takes -t and -o
   -o, --out <path>         Output file path (default: .data/shots/<slug>.png)
       --out-dir <dir>      Output directory for auto-named or batch files
       --markdown           Print Markdown image tags instead of bare paths
@@ -370,7 +379,9 @@ export async function main(rawArgs: string[] = process.argv.slice(2)): Promise<v
       'no-turn': { type: 'boolean', default: false },
       width: { type: 'string' },
       scale: { type: 'string' },
-      format: { type: 'string', default: 'png' },
+      format: { type: 'string' },
+      edit: { type: 'boolean', default: false },
+      quiz: { type: 'string' },
       out: { type: 'string', short: 'o' },
       'out-dir': { type: 'string' },
       markdown: { type: 'boolean', default: false },
@@ -386,10 +397,27 @@ export async function main(rawArgs: string[] = process.argv.slice(2)): Promise<v
     return;
   }
 
-  const format = (values.format ?? 'png').toLowerCase();
+  if (values.quiz !== undefined) {
+    const raw = values.quiz === '-' ? await readStdin() : fs.readFileSync(values.quiz, 'utf8');
+    const deck = readQuizDeck(JSON.parse(raw));
+    const { html } = renderQuizWidget(deck, { title: values.title });
+    const outPath = resolveOutPath(
+      { title: values.title ?? deck.quizTitle ?? 'quiz', out: values.out && path.resolve(values.out), moves: raw } as BoardSpec,
+      undefined,
+      values['out-dir'] ? path.resolve(values['out-dir']) : DEFAULT_OUT_DIR,
+      'html',
+    );
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, 'utf8');
+    process.stdout.write(`${outPath}\n`);
+    return;
+  }
+
+  const format = (values.format ?? (values.edit ? 'html' : 'png')).toLowerCase();
   if (format !== 'png' && format !== 'svg' && format !== 'html') {
     throw new Error(`Unsupported --format "${values.format}". Use "png", "svg" or "html".`);
   }
+  if (values.edit && format !== 'html') throw new Error('--edit makes an html page; drop --format or use --format html.');
   const scale = values.scale ? Number(values.scale) : 2;
   if (!Number.isFinite(scale) || scale <= 0 || scale > 4) {
     throw new Error(`Invalid --scale "${values.scale}". Use a number between 0.5 and 4.`);
@@ -447,7 +475,7 @@ export async function main(rawArgs: string[] = process.argv.slice(2)): Promise<v
   }
 
   const explicitSingleOut = !values.batch && values.out ? path.resolve(values.out) : undefined;
-  const results = await renderShots(specs, { outDir, format, scale, out: explicitSingleOut });
+  const results = await renderShots(specs, { outDir, format, scale, out: explicitSingleOut, edit: values.edit });
   for (const result of results) {
     process.stdout.write(`${formatLine(result.path, result.resolved, Boolean(values.markdown))}\n`);
   }
@@ -458,6 +486,8 @@ export type ShotOptions = {
   outDir?: string;
   /** `html` writes an interactive widget (draw arrows, copy them as text) for `html_render`. */
   format?: 'png' | 'svg' | 'html';
+  /** With `html`: the position editor (movable pieces) instead of the drawing board. */
+  edit?: boolean;
   /** Device pixel ratio for PNGs (default 2). */
   scale?: number;
   /** Explicit output path for a single spec. */
@@ -477,7 +507,7 @@ export async function renderShots(
   const results: { path: string; resolved: ResolvedBoard }[] = [];
   if (format === 'html') {
     for (const spec of specs) {
-      const { html, resolved } = renderBoardWidget(spec);
+      const { html, resolved } = options.edit ? renderBoardEditor(spec) : renderBoardWidget(spec);
       const outPath = resolveOutPath(spec, options.out, outDir, 'html');
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, html, 'utf8');

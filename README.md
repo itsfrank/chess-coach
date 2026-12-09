@@ -49,7 +49,7 @@ The data dir is worth backing up, or keeping in its own private git repo. Point 
 | `src/engine/` | Stockfish: single search (depth / movetime / searchmoves) and the cached parallel batch evaluator |
 | `src/sources/` | Lichess explorer, chess.com archive, chess.frk.gg board API |
 | `src/store/` | file stores: repertoires, games, the drill bank and its attempts log, self-reviews, JSON caches (atomic, merge-on-flush), stored API keys |
-| `src/render/` | board-shot PNG/SVG renderer (headless Chrome) |
+| `src/render/` | board-shot PNG/SVG renderer (headless Chrome), and the interactive HTML widgets for T3 Code: drawing board, position editor and quiz deck (`widget-kit.ts` holds their shared board) |
 | `skill/` | the agent skill (`SKILL.md` + references); read by agents run from this repo (AGENTS.md / `.claude/skills`) |
 | `test/fixtures/` | frozen sample repertoires and rulebooks the tests run against |
 | `.data/` | your data (above; git-ignored) |

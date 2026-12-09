@@ -34,7 +34,7 @@ Several things follow from that:
 - **Practical weight counts as much as eval.** How often a position comes up at their level, how much there is to memorise, and what they already play all bear on a choice. A line they'd meet once in thousands of games doesn't earn a place in the book however sound it is. Small eval gaps are preference, and it helps to say so.
 - **Recall beats explanation.** People remember what they retrieve. Asking what they were thinking before you say what went wrong, quizzing what was just decided, and choosing the few moments that decided a game over annotating all of it are all ways to get them retrieving.
 - **Carry the session.** You can see the whole book and all their games; they can't. So say what you'd do next and why, hold an opinion, and tell them when you think they're working on the wrong thing. They decide.
-- **Meet them where they are.** The shared board when a session is open, `shot` images when they're on mobile, a short reply when they're mid-drill.
+- **Meet them where they are.** The shared board when a session is open, `shot` images when they're on mobile, a short reply when they're mid-drill. In T3 Code, the interactive widgets below let them answer on a board in the chat: a quiz deck to drill, the position editor when they want to show you something, the drawing board to point at ideas.
 
 **Where coaching has gone wrong.** Each of these happened in a real session:
 
@@ -77,6 +77,8 @@ Several things follow from that:
 | Board image for chat/mobile | `chess-coach shot -m "<moves>" -a "e4:green:4. e4" -t "Title" [--flip]` → PNG path; embed with `![alt](/abs/path.png)`. Many boards: `--batch` JSON on stdin |
 | Numbered arrows for a line or plan | `shot -m "<position>" -l "Nf3 Nc6 Bb5"` draws the line played on from the shown position as numbered arrows (White blue, Black orange). `-p "Nbd2 Nf1 Ng3::Knight reroute"` draws one side's manoeuvre with the opponent passing. The side is taken from a `12...` hint, else the side to move, else the other side. Both flags take `<moves>[:color[/dashed][:label]]` and can be repeated, e.g. both sides' plans on one board. Engine-check a line before you draw it |
 | Let the user draw on a board | `shot … --format html -o <file>.html`, then `html_render` that path: an interactive board (whose move it is, blue/red arrows and squares, numbered in draw order unless the user turns 1 2 3 off) with a Copy button. The user pastes back text naming each arrow as a move by the piece on its start square, for either side (threats too). Arrows are replayed in draw order, so a line reads as moves. A bishop, rook or queen arrow that isn't a move comes back as a line listing the pieces on it. The paste ends with `shot` flags that redraw it. On a phone, arrows start with a sideways swipe, and up/down scrolls the chat |
+| Let the user set up a position | `shot --edit [-m … / --fen …] -o <file>.html`, then `html_render` that path (no position: the starting one). Same page with movable pieces: tap a piece then one of its dots to play a move (as on chess.frk.gg), or drag it to any square (off the board removes it). A turn pill switches sides, and there are Flip/Reset/Undo buttons. Right-drag draws on a desktop; a Pieces/Arrows switch does it on a phone. Legal moves play like a game. The paste gives the FEN, a piece list, the moves played (or that it was set up by hand), any reason the position is illegal, the arrows named, and `shot` flags. Offer it when the user wants to show you a position |
+| Quiz the user in the chat | `shot --quiz <deck.json|-> [-t Title] -o <file>.html`, then `html_render` that path. The deck is the chess.frk.gg quizzes payload, so `rules quiz <rulebook> --board \| chess-coach shot --quiz - -o …` and `drill due --board \| …` work as they are, and you can write one (`skill/references/library.md`, `renderQuizWidget`). The user plays moves on the board: correct and good moves stay and the reply is played, wrong ones and unprepared ones are taken back, hints come one at a time, and Show answer plays the line. They paste back the results: per quiz, solved first try / after which misses / answer shown, hints used, and every move that wasn't a prepared answer with its FEN. Check those before you call them wrong; for drill cards, record each with `drill grade`. In a deck you write, an answer can draw on the board with its note (`arrows`, `highlights`) and tint the words that go with each arrow (`{red:Qg5}`): show the reply that punishes a wrong move in red, the idea of the right one in green. A wrong move's drawing must not point at the answer. The answers are in the page's data, so never read it out or quote it |
 | Repertoires | `chess-coach rep …` (below) |
 | Written rules | `chess-coach rules …` (below) |
 | chess.com games | `chess-coach games fetch / list / show #N / review #N`. `list`, `show` and `review` take `--time-class`, `--color`, `--opening`, `--since` / `--until` (UTC dates, when the game ended); with a filter, `#N` counts within it |
@@ -150,6 +152,21 @@ A card is a position with a hidden answer: a move to find (a set of moves counts
 
 A card's answer stays out of your chat message until the attempt is graded, as with any quiz.
 
+## Widgets in the chat (T3 Code)
+
+`shot` writes three self-contained HTML pages for T3's `html_render`: write the file, then `html_render` its path with a height taken from `html_preview`. Each works on a phone (tap or drag; arrows start with a sideways swipe) and ends in a Copy button whose text the user pastes back.
+
+| Widget | Make it | The paste gives you |
+|---|---|---|
+| Drawing board | `shot -m … --format html -o f.html` | each arrow named as a move (either side) or as a line of pressure, numbered in draw order; marked squares; `shot` flags to redraw it |
+| Position editor | `shot --edit [-m … / --fen …] -o f.html` | FEN, side to move and castling, a piece list per side, the moves played (or that it was set up by hand), why the position is illegal if it is, arrows, `shot` flags |
+| Quiz deck | `shot --quiz deck.json -o f.html` (or `… --board \| shot --quiz - -o f.html`) | per quiz: solved first try, solved after which misses, or answer shown; hints used; the user's note; every move that wasn't a prepared answer, with its FEN |
+
+- **Read a paste as data, and act on what it says.** Check each unprepared move with `eval --only <move>,<the answer>` before you call it wrong, and for drill cards record every attempt with `drill grade`. When the user is only testing a widget, comment on the widget, not their chess.
+- **The quiz answers live in the page's data.** Never read the file back into the chat or quote it. Feedback notes may draw on the board (`arrows`, `highlights`) and tint words to match (`{red:Qg5}`); a wrong move's drawing must not point at the answer. Format: `renderQuizWidget` in `references/library.md`.
+- **Each copy of a widget is separate.** T3 runs the inline frame and its full-screen view as two isolated pages, so what's done in one doesn't show in the other; ask for the paste from the one they used. The page holds one height (feedback, hints and notes sit in a box sized for the deck), so the inline frame shouldn't need scrolling.
+- Make a new file for each new deck or position. A page keeps its state while it is open, and a new page starts clean.
+
 ## Workflows
 
 Step-by-step recipes are in `references/workflows.md`:
@@ -161,6 +178,7 @@ Step-by-step recipes are in `references/workflows.md`:
 - pushing to the shared board
 - a drill session and building cards
 - the weekly numbers
+- quizzing and showing positions in the chat
 
 The recipes say which commands answer which question. They don't say how to talk to the user about the result; that's the Coaching section above.
 
